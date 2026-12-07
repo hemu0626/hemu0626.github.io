@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "往圣还需不需要我来继绝学 / Do the sages still need me?"
+title: "近期思考：往圣还需不需要我来继绝学 / Do the sages still need me?"
 date: 2026-10-26 09:00:00+0800
 description: A question I keep asking myself about teaching, AI, and the old vow to continue the sages' learning.
 tags: [teaching, ai, reflection]

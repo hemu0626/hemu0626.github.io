@@ -1,0 +1,32 @@
+<svg viewBox="0 0 680 330" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="680" height="330" fill="#fafbfc"/>
+  <text x="50" y="36" font-size="15" font-weight="bold" fill="#222">为什么托底容易、拉升难：套牢盘的成本天花板</text>
+  <line x1="338" y1="52" x2="338" y2="300" stroke="#dfe3e8" stroke-width="1"/>
+
+  <text x="185" y="62" font-size="13.5" font-weight="bold" fill="#333" text-anchor="middle">直接拉升</text>
+  <path d="M55 255 C90 255 105 110 185 100 C265 110 280 255 315 255 Z" fill="#e57373" fill-opacity="0.28" stroke="#c0392b" stroke-width="1.2"/>
+  <text x="185" y="88" font-size="12" fill="#333" text-anchor="middle">套牢盘密集区（成本高）</text>
+  <line x1="55" y1="255" x2="315" y2="255" stroke="#888" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="55" y="274" font-size="11.5" fill="#777">国家队吸筹成本区</text>
+  <line x1="185" y1="250" x2="185" y2="140" stroke="#2f6fbf" stroke-width="2.4" marker-end="url(#blue)"/>
+  <text x="196" y="202" font-size="12" fill="#2f6fbf" font-weight="bold">拉升</text>
+  <line x1="147" y1="138" x2="147" y2="178" stroke="#c0392b" stroke-width="1.8" marker-end="url(#red)"/>
+  <line x1="185" y1="128" x2="185" y2="168" stroke="#c0392b" stroke-width="1.8" marker-end="url(#red)"/>
+  <line x1="223" y1="138" x2="223" y2="178" stroke="#c0392b" stroke-width="1.8" marker-end="url(#red)"/>
+  <text x="250" y="134" font-size="11.5" fill="#c0392b" font-weight="bold">解套抛压</text>
+  <text x="185" y="305" font-size="11.5" fill="#777" text-anchor="middle">一涨就解套卖出，拉升变成"抬轿"</text>
+
+  <text x="510" y="62" font-size="13.5" font-weight="bold" fill="#333" text-anchor="middle">震荡洗盘后</text>
+  <path d="M380 255 C420 255 440 214 510 210 C580 214 600 255 640 255 Z" fill="#e57373" fill-opacity="0.16" stroke="#c0392b" stroke-width="1.2"/>
+  <text x="510" y="198" font-size="12" fill="#333" text-anchor="middle">套牢盘已换手消化</text>
+  <line x1="380" y1="255" x2="640" y2="255" stroke="#888" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="380" y="274" font-size="11.5" fill="#777">成本下移、浮筹减少</text>
+  <line x1="510" y1="250" x2="510" y2="88" stroke="#2f6fbf" stroke-width="2.4" marker-end="url(#blue)"/>
+  <text x="522" y="155" font-size="12" fill="#2f6fbf" font-weight="bold">轻松上涨</text>
+  <text x="510" y="305" font-size="11.5" fill="#777" text-anchor="middle">少量买盘就能推升，且守得住</text>
+
+  <defs>
+    <marker id="blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#2f6fbf"/></marker>
+    <marker id="red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#c0392b"/></marker>
+  </defs>
+</svg>
