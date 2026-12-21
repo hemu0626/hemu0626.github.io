@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 章 · 多元线性回归（中文讲义）· MTH303</title>
+<style>
+/* page-style.css — shared look for course-notes HTML pages on hemu0626.github.io
+ * Used by .skills/course-notes-to-web/scripts/build-page.js (inlined into every page).
+ * Palette: navy #194478 · green #166040 · red #962020 · grey #484848
+ */
+:root { --ink:#1a1a1a; --rule:#d8d8d8; --blue:#194478; --green:#166040; --red:#962020; --gray:#484848; }
+
+html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+
+body {
+  margin:0; padding:0; background:#fafafa; color:var(--ink);
+  font-family:"Latin Modern Roman", Georgia, "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "Microsoft YaHei", serif;
+  font-size:16.5px; line-height:1.8;
+}
+
+/* ---------- layout: sticky TOC + white page card ---------- */
+.layout { display:flex; align-items:flex-start; gap:32px; max-width:1320px; margin:0 auto; padding:24px 20px 60px; }
+.toc { flex:0 0 260px; width:260px; position:sticky; top:24px; max-height:calc(100vh - 48px); overflow-y:auto;
+       font-family:system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; font-size:13px; line-height:1.5;
+       border-right:1px solid var(--rule); padding-right:14px; }
+.toc .toc-title { font-weight:600; color:var(--blue); margin-bottom:10px; }
+.toc ul { list-style:none; margin:0; padding:0; }
+.toc li { margin:2px 0; }
+.toc a { color:#34506b; text-decoration:none; display:block; padding:2px 6px; border-radius:4px; }
+.toc a:hover { background:#eef3f8; color:var(--blue); }
+.toc .toc-h1 a { font-weight:600; color:#1c3a57; margin-top:9px; }
+.toc .toc-h2 a { padding-left:16px; font-size:12.5px; color:#4a6278; }
+
+.page { flex:1 1 auto; min-width:0; max-width:900px; background:#fff; padding:36px 44px 64px;
+        box-shadow:0 1px 4px rgba(0,0,0,.08); border-radius:2px; }
+
+.back { display:inline-block; margin:0 0 14px; font-size:13.5px; text-decoration:none;
+        border:1px solid var(--blue); border-radius:999px; padding:3px 12px; color:var(--blue);
+        font-family:system-ui, sans-serif; }
+.back:hover { background:var(--blue); color:#fff; }
+
+/* ---------- headings ---------- */
+h1 { font-size:1.45em; color:var(--blue); border-bottom:1px solid var(--rule); padding-bottom:.25em;
+     margin:1.7em 0 .5em; line-height:1.45; scroll-margin-top:16px; }
+h1.title { font-size:1.6em; border-bottom:none; margin:.2em 0 .1em; }
+.doc-sub { color:#556; font-size:.95em; margin:0 0 .4em; }
+h2 { font-size:1.12em; color:#1c4d80; margin:1.3em 0 .4em; scroll-margin-top:16px; line-height:1.45; }
+h3 { font-size:1.04em; color:#2a5f96; margin:1.15em 0 .35em; scroll-margin-top:16px; }
+
+/* ---------- text ---------- */
+p { margin:.55em 0; }
+ul, ol { margin:.5em 0 .8em; padding-left:1.6em; }
+li { margin:.25em 0; }
+a { color:var(--blue); }
+code { font-family:Consolas,"Cascadia Mono",monospace; font-size:.88em; background:#f2f2f2; border-radius:4px; padding:.08em .35em; }
+pre { background:#f7f7f7; border:1px solid #e3e3e3; border-radius:6px; padding:10px 12px; overflow-x:auto; font-size:.85em; line-height:1.55; }
+blockquote { border:1px solid var(--green); border-left:5px solid var(--green); background:#fff;
+             border-radius:7px; margin:1.1em 0; padding:.55em 1em; color:#173a29; }
+hr { border:none; border-top:1px solid var(--rule); margin:2em 0; }
+
+/* ---------- tables (wide ones scroll instead of wrapping) ---------- */
+table { border-collapse:collapse; margin:1em auto; font-size:.92em; max-width:100%; }
+th, td { padding:.32em .7em; border-bottom:1px solid var(--rule); vertical-align:top; }
+thead th { border-top:1.6px solid #999; border-bottom:1px solid #999; text-align:left; background:#fbfcfd; }
+.table-wrap { overflow-x:auto; margin:1em 0; }
+.table-wrap table { font-size:.88em; }
+.table-wrap th, .table-wrap td { white-space:nowrap; }
+
+/* ---------- math ---------- */
+math { font-size:1.04em; }
+.formula, math[display="block"], span.math.display { display:block; text-align:center; margin:.8em 0; overflow-x:auto; }
+.uni-math { font-style:italic; }
+
+/* ---------- panels: white background, coloured left border, coloured title ---------- */
+.stepbox, .keybox, .warnbox, .boardbox, .panel {
+  border:1px solid #dfe4ea; border-left-width:5px; border-radius:7px;
+  margin:1em 0; padding:10px 14px 12px; background:#fff; overflow:hidden;
+}
+.stepbox, .panel { border-left-color:var(--blue); }
+.keybox { border-left-color:var(--green); }
+.warnbox { border-left-color:var(--red); }
+.boardbox { border-left-color:var(--gray); }
+.box-title { font-weight:600; font-size:.96em; margin:0 0 7px; padding-bottom:5px; border-bottom:1px solid #ececec; }
+.stepbox .box-title, .panel .box-title { color:var(--blue); }
+.keybox .box-title { color:var(--green); }
+.warnbox .box-title { color:var(--red); }
+.boardbox .box-title { color:var(--gray); }
+.box-body > :first-child { margin-top:0; }
+.box-body > :last-child { margin-bottom:0; }
+
+/* ---------- misc ---------- */
+.xref { color:#5a7189; font-size:.92em; }
+figure { margin:1.2em 0; text-align:center; }
+figcaption { font-size:.88em; color:#666; margin-top:.4em; }
+.ai-note { margin-top:2.6em; padding-top:.9em; border-top:1px solid var(--rule); font-size:.85em; color:#666; font-style:italic; }
+
+@media (max-width:1100px) {
+  .toc { display:none; }
+  .layout { display:block; padding:16px 12px 40px; }
+  .page { max-width:none; }
+}
+@media (max-width:640px) {
+  .page { padding:20px 16px 40px; }
+  body { font-size:15.5px; }
+}
+
+
+  .hist { border:1px solid #e7d5a8; border-left:5px solid #a67c1e; border-radius:7px;
+          background:#fffaf0; padding:10px 14px 12px; margin:1.1em 0; }
+  .hist .box-title { font-weight:600; font-size:.95em; color:#8a6414; margin:0 0 6px;
+                     padding-bottom:5px; border-bottom:1px solid #efe3c4; }
+  .hist p { margin:.45em 0; font-size:.96em; }
+  .links { list-style:none; padding-left:0; margin:.6em 0 1em; }
+  .links li { margin:.75em 0; }
+  .links .tag { display:inline-block; font-size:.74em; line-height:1.4; padding:.05em .5em;
+                border-radius:4px; background:#eef3f8; color:#2a5f96; margin-right:.4em;
+                font-family:system-ui, sans-serif; }
+  .links .tag.main { background:#194478; color:#fff; }
+  .links .note { color:#5a6b7b; font-size:.88em; }
+  .doc-sub { color:#556; font-size:.95em; margin:0 0 .4em; }
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc">
+<a class="back" href="/teachings/mth303/">&#8592; MTH303</a>
+<div class="toc-title">目录 Contents</div>
+<ul id="toc-list"></ul>
+</nav>
+<div class="page">
+<h1 class="title">第 3 章 · 多元线性回归</h1>
+<p class="doc-sub">MTH303 线性统计模型 · 中文讲义 · 从正规方程到 ANOVA 表、推断与诊断</p>
+
+<div class="panel">
+<div class="box-title">怎么读这一章</div>
+<p>这一章是全课的计算母版：把一元回归的公式全部写成矩阵，之后 GLM 的估计、检验、诊断，都只是在这套公式上换一个「方差函数」。下面按 <b>模型 → 最小二乘 → 方差分析 → 推断 → 诊断 → 手算例题 → R</b> 的顺序走一遍；每一步的完整代数推导可对照 <a href="../mth303-ch3-notes/ch3-notes.html">英文完整推导版</a>（同一套记号、同一批数字）。</p>
+</div>
+
+<h2 id="model">1 记号与模型</h2>
+<p><b>标量形式</b>：有 p 个自变量、n 个独立观测，</p>
+<p style="text-align:center;">yᵢ = β₀ + β₁xᵢ₁ + β₂xᵢ₂ + … + βₚxᵢₚ + εᵢ，&nbsp;&nbsp; i = 1, …, n.</p>
+<p>误差满足 E[εᵢ] = 0、Var(εᵢ) = σ²、彼此不相关；做推断时再假定 εᵢ ~ N(0, σ²)（独立同分布）。</p>
+<p><b>矩阵形式</b>：把 n 行叠加起来，</p>
+<p style="text-align:center;">y = Xβ + ε，&nbsp; X 为 n × (p+1)（第一列全 1），β = (β₀, β₁, …, βₚ)ᵀ.</p>
+<p>记 k := p + 1 为参数个数（1 个截距 + p 个斜率）。之后 default 假设 X 满列秩，于是 XᵀX 可逆。</p>
+
+<h2 id="lse">2 最小二乘估计</h2>
+<p><b>准则</b>：让残差平方和最小 ——</p>
+<p style="text-align:center;">SS(β) = (y − Xβ)ᵀ(y − Xβ) = Σᵢ (yᵢ − xᵢᵀβ)².</p>
+<p>展开：SS(β) = yᵀy − 2βᵀXᵀy + βᵀXᵀXβ。对 β 求导并令其为零，得到<b>正规方程</b></p>
+<p style="text-align:center;">XᵀXβ̂ = Xᵀy &nbsp;&nbsp;⟹&nbsp;&nbsp; <b>β̂ = (XᵀX)⁻¹Xᵀy</b>.</p>
+<p><b>拟合值、残差与帽子矩阵</b>：ŷ = Xβ̂ = <b>H</b>y，其中 H := X(XᵀX)⁻¹Xᵀ 叫<b>帽子矩阵</b>（「戴上帽子」= 把 y 变成 ŷ）；残差 e := y − ŷ = (I − H)y。</p>
+<p>H 的基本性质：对称、幂等（Hᵀ = H，H² = H）、tr(H) = k、rank(H) = k；同理 I − H 也是对称幂等的，秩 n − k。</p>
+<p><b>均值与协方差</b>：E[β̂] = β；Cov(β̂) = σ²(XᵀX)⁻¹；在正态假设下 β̂ ~ N<sub>k</sub>(β, σ²(XᵀX)⁻¹)。残差方面 E[e] = 0，Cov(e) = σ²(I − H)。</p>
+
+<h2 id="anova">3 ANOVA 表的推导</h2>
+<p>记 TSS = Σᵢ(yᵢ − ȳ)²（总平方和），RegSS = Σᵢ(ŷᵢ − ȳ)²（回归平方和），RSS = Σᵢ(yᵢ − ŷᵢ)²（残差平方和）。整张表由四步拼出来：</p>
+<ul>
+<li><b>第 1 步 · 恒等式</b>：模型含截距时 TSS = RegSS + RSS。因为 y − ȳ1 = (ŷ − ȳ1) + e，而交叉项 (ŷ − ȳ1)ᵀe = 0（e 与 X 的列空间正交）。</li>
+<li><b>第 2 步 · MSE 无偏</b>：RSS = εᵀ(I − H)ε，利用 E[εᵀAε] = σ²tr(A) 得 E[RSS] = σ²(n − k)。所以 MSE = RSS/(n − k) 是 σ² 的无偏估计。</li>
+<li><b>第 3 步 · 分布</b>：正态假设下 RSS/σ² ~ χ²<sub>n−k</sub>；H₀: β₁ = … = βₚ = 0 时 RegSS/σ² ~ χ²<sub>p</sub>。又因为 (I − H)H = 0，两者<b>独立</b>。</li>
+<li><b>第 4 步 · 整体 F 检验</b>：H₀: β₁ = … = βₚ = 0 下，F = (RegSS/p)/(RSS/(n−k)) ~ F<sub>p, n−k</sub>；等价地 F = (R²/p)/[(1−R²)/(n−k)]。</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>来源</th><th>平方和</th><th>自由度</th><th>均方</th><th>F</th></tr></thead>
+<tbody>
+<tr><td>回归</td><td>RegSS = Σ(ŷᵢ − ȳ)²</td><td>p</td><td>MSR = RegSS/p</td><td>MSR / MSE</td></tr>
+<tr><td>误差</td><td>RSS = Σ(yᵢ − ŷᵢ)²</td><td>n − k</td><td>MSE = RSS/(n − k) = s²</td><td></td></tr>
+<tr><td>总计</td><td>TSS = Σ(yᵢ − ȳ)²</td><td>n − 1</td><td></td><td></td></tr>
+</tbody></table></div>
+<p><b>决定系数</b>：R² = RegSS/TSS = 1 − RSS/TSS（y 的变异中被回归解释的比例）。加变量时 R² 永不下降，所以比较不同参数个数要用<b>调整 R²</b>：</p>
+<p style="text-align:center;">R²<sub>adj</sub> = 1 − (1 − R²)·(n − 1)/(n − k).</p>
+
+<h2 id="inference">4 单个系数的推断与部分 F 检验</h2>
+<ul>
+<li><b>单个斜率</b>：se(β̂ⱼ) = √(s²[(XᵀX)⁻¹]ⱼⱼ)，tⱼ = (β̂ⱼ − βⱼ⁰)/se(β̂ⱼ) ~ t<sub>n−k</sub>；100(1 − α)% 置信区间 β̂ⱼ ± t<sub>α/2, n−k</sub>·se(β̂ⱼ)。</li>
+<li><b>一般线性（部分）F 检验</b>：H₀: Cβ = d 含 q 个线性约束，F = [(RSS₀ − RSS₁)/q] / [RSS₁/(n − k)] ~ F<sub>q, n−k</sub>；等价写法 F = (Cβ̂ − d)ᵀ[C(XᵀX)⁻¹Cᵀ]⁻¹(Cβ̂ − d)/(q·s²)。</li>
+<li><b>单系数时 t² = F</b>：一个约束的 F 检验和双侧 t 检验完全等价。</li>
+</ul>
+
+<h2 id="diagnostics">5 诊断：杠杆、残差与影响</h2>
+<ul>
+<li><b>杠杆</b>：hᵢᵢ = [H]ᵢᵢ，介于 1/n 与 1 之间（含截距时），Σᵢhᵢᵢ = k，平均 k/n；经验上 hᵢᵢ 明显大于 2k/n 的点值得检查。它衡量「这个观测的 x 把自己的拟合值拉得多用力」。</li>
+<li><b>残差方差</b>：Var(eᵢ) = σ²(1 − hᵢᵢ)，Cov(eᵢ, eⱼ) = −σ²hᵢⱼ —— 残差既不同方差、也相关。</li>
+<li><b>标准化残差</b>：rᵢ = eᵢ/(s√(1 − hᵢᵢ))；<b>学生化残差</b>用删掉该点后重新估计的 s；<b>Cook 距离</b> Dᵢ = (eᵢ²/(k s²))·hᵢᵢ/(1 − hᵢᵢ)² 综合了「残差大」与「杠杆高」两件事。</li>
+<li><b>共线性</b>：VIFⱼ = 1/(1 − Rⱼ²)，其中 Rⱼ² 是把 xⱼ 对其余自变量回归得到的 R²；VIF 大（> 5 或 10）提示该系数估计不稳。</li>
+</ul>
+
+<h2 id="worked">6 手算例题（燃料数据）</h2>
+<p>课件的数据：n = 8，p = 2（Temp、Chill），k = 3。步骤与结果（与 R 对照到小数点后 6 位一致）：</p>
+<ul>
+<li>三个平方和：TSS = 25.548750，RegSS = 24.875018，RSS = 0.673732；自由度 7 = 2 + 5。</li>
+<li>均方：MSR = 12.437509，MSE = 0.1347464，s = 0.367078；F = 92.3031（p ≈ 0.000113）。</li>
+<li>残差（依次）：0.326742, −0.043278, 0.236834, −0.613086, −0.237060, 0.274145, 0.038574, 0.017130。</li>
+<li>接下来的第 7–10 步：标准误与 t 检验、部分 F 检验（t² = F）、残差诊断、新观测的预测。完整数字表见<a href="../mth303-ch3-notes/ch3-notes.html">完整推导版</a>的「手工计算的完整例题」。</li>
+</ul>
+
+<h2 id="r">7 R 验证</h2>
+<pre>fit &lt;- lm(Fuel ~ Temp + Chill)
+summary(fit)          # 系数表、标准误、t、F
+anova(fit)            # ANOVA 表
+fit_R &lt;- lm(Fuel ~ Temp)
+anova(fit_R, fit)     # 部分 F 检验</pre>
+<p>手算的每个量都能在 R 输出里找到对应值（<code>summary(fit)</code> 的最后一行是整体 F；<code>anova(fit_R, fit)</code> 给部分 F 检验）。</p>
+
+<h2 id="more">8 延伸阅读</h2>
+<ul class="links">
+<li><span class="tag">完整推导</span> <a href="../mth303-ch3-notes/ch3-notes.html">Chapter 3 完整推导（英文推导 + 中文导读）</a><br><span class="note">逐节代数推导、帽子矩阵全解、手算例题每一步、R 对照、习题。</span></li>
+<li><span class="tag">专题</span> <a href="../mth303-model-selection/criteria.html">调整 R²、AIC 与 BIC 的来龙去脉</a></li>
+<li><span class="tag">专题</span> <a href="../mth303-cross-validation/MTH303_Cross_Validation.html">交叉验证：从定义到用例</a></li>
+</ul>
+
+<div class="hist">
+<div class="box-title">历史脉络</div>
+<p><b>正交投影与 ANOVA</b>：Gauss–Markov 的框架到了 <b>Fisher</b> 手里（1920 年代）变成方差分析：把总变异按来源拆成几块平方和，再用 F 比较——「ANOVA 表」这套记法由 Fisher (1925) 定型。</p>
+<p><b>调整 R²</b>：Ezekiel (1930)《Methods of Correlation Analysis》提出对 R² 的自由度修正（Wherry 1931 给出等价形式）。</p>
+<p><b>选模型准则的谱系</b>：Mallows (1973) 的 Cp → Akaike (1973/1974) 的 AIC → Schwarz (1978) 的 BIC → 交叉验证（Stone 1974）。</p>
+<p><b>诊断</b>：Cook (1977) 的 Cook 距离；Pregibon (1981) 把诊断推广到 logistic 回归。</p>
+</div>
+
+<div class="ai-note"><p>This Chinese-primary chapter page was written by DeepSeek 4.1 Flash from the MTH303 Chapter 3 teaching notes (same notation and numbers).</p>
+<p>本页由 DeepSeek 4.1 Flash 依据 MTH303 第 3 章讲义改写为中文为主的版本；完整代数推导见英文完整推导版。</p></div>
+
+</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var page = document.querySelector('.page');
+  var list = document.getElementById('toc-list');
+  if (!page || !list) return;
+  page.querySelectorAll('h1,h2').forEach(function (h) {
+    if (h.classList.contains('title')) return;
+    var t = (h.childNodes[0] ? h.childNodes[0].textContent : h.textContent).trim();
+    if (!t) return;
+    if (!h.id) h.id = 'sec-' + Math.abs(t.split('').reduce(function (a, c) { return (a * 31 + c.charCodeAt(0)) | 0; }, 7));
+    var li = document.createElement('li');
+    li.className = 'toc-' + h.tagName.toLowerCase();
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = t;
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+});
+</script>
+</body>
+</html>

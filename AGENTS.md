@@ -173,10 +173,13 @@ git -c credential.helper= push "https://x-access-token:<PAT>@github.com/hemu0626
 | `assets/teaching/mth303-deviance-kl/deviance-kl.html` | Deviance, KL divergence, likelihood ratio and Neyman–Pearson | `D:\teaching\mth303\ch05_glm_mle\v5_Deviance与KL_29页\main.tex` + `sections\` + `figures\`（2 张 PNG 已复制到 `figures/`） |
 | `assets/teaching/mth303-glm-complete/glm-complete.html` | GLM in R: complete teaching notes (two-hour core route) | `D:\teaching\mth303\ch07_glm_complete_teaching\v1_完整教学_Quarto双语\GLM_Complete_ZH.html`（Quarto 已渲染版，图片 base64 内嵌、公式为 MathML）；源 `GLM_Complete_ZH.qmd` + `.R`，本机 Quarto 1.4.555 + R 4.4.2 可用，见 §9.3 |
 | `assets/teaching/mth303-cross-validation/MTH303_Cross_Validation.html` | Cross-Validation | `D:\teaching\mth303\ch03_multiple_linear_regression\v3_交叉验证\MTH303_Cross_Validation.qmd` |
+| `assets/teaching/mth303/index.html` | 课程总览（中文讲解版） | 手写中文总览页：学习地图 + 7 章「中文讲解 · 历史脉络 · 主线/专题讲义」+ 去重对照表（2026-12-21 新建） |
+| `assets/teaching/mth303-ch3-zh/ch3-zh.html` | 第 3 章 · 多元线性回归（中文讲义） | 手写中文版（2026-12-21），改写自 `mth303-ch3-notes/ch3-notes.html` 的同一套记号与数字；原英文完整推导页保留为「完整推导」入口 |
+| `assets/teaching/mth303-ch7-bayes/bayes.html` | 第 7 章 · 贝叶斯统计（中文讲义） | `D:\teaching\mth303\ch08_bayesian\v3_第7章教案_26页\main.tex` + `parts\`（prep-latex.js → pandoc --mathml → build-page.js，2026-12-21） |
 
-课程页 = `_teachings/mth303.md`（需 `linkable: true`）。条目顺序按教学顺序：
-Ch3 → Model Selection Criteria → Ch4 → Canonical link → Ch5 → Family Reference → From Scratch → Deviance & KL → Ch6 → GLM in R (complete) → Cross-Validation。
-条目用**英文标题**（用户明确要求，别加中文后缀）。
+课程页 = `_teachings/mth303.md`（需 `linkable: true`）。2026-12-21 起课程页改为**中文**：
+顶部是「课程总览（中文讲解版）」入口 → `assets/teaching/mth303/index.html`；随后是七章导览（每章一句 + 历史钩子 + 中文讲解/主线讲义链接），
+最后是按章分组的专题讲义。总览页里每章只推一篇主线，其余标专题/参考；**第 1、2 章只带过（+简史），不做详细讲义**（用户决定，2026-12-21）。
 
 ### 9.2 课程源文件的位置
 
@@ -225,4 +228,6 @@ Ch3 → Model Selection Criteria → Ch4 → Canonical link → Ch5 → Family R
 | 2026-11-09 | 新建 GLM in R 完整讲义页（`mth303-glm-complete`，Quarto 已渲染 HTML 重排：20 节/39 小节/156 代码块/23 图/4 表/3 提示框） |
 | 2026-11-09 | **修复部署中断**：GitHub Actions 新镜像不再提供 Ruby 3.3.5（`Setup Ruby` 步骤 404 失败，站点连续多轮无法发布），`deploy.yml` 改为 `ruby-version: "3.3"` 后恢复正常 |
 | 2026-11-09 | 确认本机装有 Quarto 1.4.555（RStudio 自带）与 R 4.4.2，已把 `.qmd` 渲染流程（含路径、权限要求）写入 §9.3 与 skill §1b；实测可渲染成功 |
+| 2026-12-21 | **MTH303 中文整合**：新建课程总览页 `assets/teaching/mth303/index.html`（学习地图 + 7 章中文讲解/历史脉络/主线讲义 + 去重对照表）；`_teachings/mth303.md` 改写为中文「七章导览 + 按章专题」；第 1、2 章压缩为「带过 + 简史」 |
+| 2026-12-21 | 新建第 3 章中文讲义 `mth303-ch3-zh/ch3-zh.html`（8 节；原 `mth303-ch3-notes` 保留为「完整推导（英文）」入口）；新建第 7 章贝叶斯讲义 `mth303-ch7-bayes/bayes.html`（17 节/43 小节/765 公式/8 表，源 `ch08_bayesian\v3_第7章教案_26页`） |
 
