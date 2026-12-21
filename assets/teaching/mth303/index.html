@@ -139,7 +139,7 @@ figcaption { font-size:.88em; color:#666; margin-top:.4em; }
 
 <div class="panel">
 <div class="box-title">这份总览怎么用</div>
-<p>这一页把整学期的 MTH303 按七章串起来。每章三块：<b>中文讲解</b> → <b>历史脉络</b> → <b>深入讲义</b>。</p>
+<p>这一页把整学期的 MTH303 按八章串起来。每章三块：<b>中文讲解</b> → <b>历史脉络</b> → <b>深入讲义</b>。</p>
 <p>看讲解了解大意，看历史知道来龙去脉，想推公式就点开讲义。</p>
 </div>
 
@@ -164,7 +164,8 @@ figcaption { font-size:.88em; color:#666; margin-top:.4em; }
 <tr><td>5</td><td><a href="#ch5">GLM 的极大似然估计</a></td><td>得分方程、信息、三种算法、偏差</td><td><a href="../mth303-ch5-glm-mle/mle.html">章 5 讲义</a> + 2 专题</td></tr>
 <tr><td>6</td><td><a href="#ch6">GLM 的推断与诊断</a></td><td>Wald / LR / score、残差、拟合优度</td><td><a href="../mth303-ch6-inference/inference.html">章 6 讲义</a></td></tr>
 <tr><td>7</td><td><a href="#ch7">贝叶斯统计</a></td><td>先验 × 似然 → 后验；共轭与可信区间</td><td><a href="../mth303-ch7-bayes/bayes.html">章 7 中文讲义</a></td></tr>
-<tr><td>综合</td><td><a href="#synthesis">GLM in R 完整讲义</a></td><td>第 4–6 章的两小时速览 + 教师版</td><td><a href="../mth303-glm-complete/glm-complete.html">完整讲义</a></td></tr>
+<tr><td>8</td><td><a href="#ch8">岭回归、Lasso 与交叉验证</a></td><td>惩罚、稀疏性、λ 怎么选</td><td><a href="../mth303-ch8-regularization/ch8-regularization.html">章 8 中文讲义</a></td></tr>
+<tr><td>综合</td><td><a href="#synthesis">GLM in R 完整讲义</a></td><td>第 4–6 章的两小时速览 + 完整版</td><td><a href="../mth303-glm-complete/glm-complete.html">完整讲义</a></td></tr>
 </tbody></table></div>
 
 <h2 id="ch1">第 1 章 · 预备知识</h2>
@@ -296,6 +297,24 @@ figcaption { font-size:.88em; color:#666; margin-top:.4em; }
 <h3>深入讲义</h3>
 <ul class="links">
 <li><span class="tag main">主线</span> <a href="../mth303-ch7-bayes/bayes.html">第 7 章 · 贝叶斯统计（中文讲义）</a><br><span class="note">从频率派到贝叶斯：Bayes 定理、三个共轭先验（Beta–二项、正态–正态、Gamma–泊松）、可信区间、贝叶斯线性回归。</span></li>
+</ul>
+
+<h2 id="ch8">第 8 章 · 岭回归、Lasso 与交叉验证</h2>
+<p>在第 3 章的共线性与第 7 章的先验之上，加一个惩罚项 λ·pen(β)：L2 惩罚得<b>岭回归</b>（收缩、稳估计），L1 惩罚得 <b>Lasso</b>（稀疏、选变量）。λ 由交叉验证（或 GCV、边缘似然）来选。</p>
+<h3>这一章在讲什么</h3>
+<ul>
+<li><b>目标</b>：β̂(λ) = argmin ‖y − Xβ‖² + λ·pen(β)；λ = 0 回到 OLS，λ → ∞ 收缩到 0。</li>
+<li><b>Ridge</b>：pen = Σβⱼ² ⇒ β̂<sub>R</sub>(λ) = (XᵀX + λI)⁻¹Xᵀy（永远可逆）；谱视角下每个成分乘 λⱼ/(λⱼ + λ)；等价于高斯先验的 MAP（λ = σ²/τ²）。</li>
+<li><b>Lasso</b>：pen = Σ|βⱼ| ⇒ 无闭式，但会把某些系数压到恰好为 0（菱形约束域的角点）；正交设计下是软阈值 S(z, λ/2)；用坐标下降拟合。</li>
+<li><b>选 λ</b>：K 折 CV（U 形曲线）、LOOCV 捷径、GCV（有效自由度 df(λ) = Σλⱼ/(λⱼ + λ)）、经验贝叶斯（最大边缘似然）——几乎是同一把尺。</li>
+</ul>
+<div class="hist">
+<div class="box-title">历史脉络</div>
+<p>Tikhonov (1943) 的正则化 → <b>Hoerl &amp; Kennard (1970)</b> 岭回归 → <b>Tibshirani (1996)</b> Lasso → Efron 等 (2004) LARS → Zou &amp; Hastie (2005) elastic net → Friedman 等 (2010) glmnet。贝叶斯读法：ridge = 高斯先验的 MAP，lasso = Laplace 先验。</p>
+</div>
+<h3>深入讲义</h3>
+<ul class="links">
+<li><span class="tag main">主线</span> <a href="../mth303-ch8-regularization/ch8-regularization.html">第 8 章 · 岭回归、Lasso 与交叉验证（中文讲义）</a><br><span class="note">六节 + 4 张图：为什么正则化 → Ridge → Lasso → 优化 → CV 与贝叶斯视角 → 实用流程与小结。</span></li>
 </ul>
 
 <h2 id="synthesis">综合 · GLM in R：完整讲义（两小时核心路线）</h2>
