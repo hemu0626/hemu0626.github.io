@@ -233,4 +233,5 @@ git -c credential.helper= push "https://x-access-token:<PAT>@github.com/hemu0626
 | 2026-12-21 | 新建第 3 章中文讲义 `mth303-ch3-zh/ch3-zh.html`（8 节；原 `mth303-ch3-notes` 保留为「完整推导（英文）」入口）；新建第 7 章贝叶斯讲义 `mth303-ch7-bayes/bayes.html`（17 节/43 小节/765 公式/8 表，源 `ch08_bayesian\v3_第7章教案_26页`） |
 | 2026-12-21 | 学生向清理（`78a3cb3`）：总览页删「去重」「还待补」两节与「带过」「教师版」「课件」等措辞；贝叶斯页删教案封面、「这份教案怎么用」「帧号地图」、帧号与 `verify_ch7.py` 等文件名，板书框→小结；第 4、5 章去「（帧 X–Y）」标注 |
 | 2026-12-21 | 新增第 8 章中文讲义 `mth303-ch8-regularization/ch8-regularization.html`（6 节 + 4 图：Ridge、Lasso、优化、CV/GCV、贝叶斯视角，源 `ch08_bayesian\v2_岭回归Lasso与交叉验证_35页`）；总览页/课程页加入第 8 章（八章导览） |
+| 2026-12-21 | 新建 2026-27 学年课程条目 `_teachings/mth066.md`（MTH066 From Mathematical Basics to Visual Data Analysis with AI · Semester 1）与 `_teachings/mth415.md`（MTH415 Optimization Algorithms for Data Science · Semester 2）；description 暂用「Instructor」占位，正文为 TODO 注释 |
 
