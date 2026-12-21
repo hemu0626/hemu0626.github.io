@@ -176,9 +176,10 @@ git -c credential.helper= push "https://x-access-token:<PAT>@github.com/hemu0626
 | `assets/teaching/mth303/index.html` | 课程总览（中文讲解版） | 手写中文总览页：学习地图 + 7 章「中文讲解 · 历史脉络 · 主线/专题讲义」+ 去重对照表（2026-12-21 新建） |
 | `assets/teaching/mth303-ch3-zh/ch3-zh.html` | 第 3 章 · 多元线性回归（中文讲义） | 手写中文版（2026-12-21），改写自 `mth303-ch3-notes/ch3-notes.html` 的同一套记号与数字；原英文完整推导页保留为「完整推导」入口 |
 | `assets/teaching/mth303-ch7-bayes/bayes.html` | 第 7 章 · 贝叶斯统计（中文讲义） | `D:\teaching\mth303\ch08_bayesian\v3_第7章教案_26页\main.tex` + `parts\`（prep-latex.js → pandoc --mathml → build-page.js，2026-12-21） |
+| `assets/teaching/mth303-ch8-regularization/ch8-regularization.html` | 第 8 章 · 岭回归、Lasso 与交叉验证（中文讲义） | 手写中文版（2026-12-21），依据 `D:\teaching\mth303\ch08_bayesian\v2_岭回归Lasso与交叉验证_35页\main.tex` 的 35 页英文 beamer；4 张图已复制到 `figures/` |
 
 课程页 = `_teachings/mth303.md`（需 `linkable: true`）。2026-12-21 起课程页改为**中文**：
-顶部是「课程总览（中文讲解版）」入口 → `assets/teaching/mth303/index.html`；随后是七章导览（每章一句 + 历史钩子 + 中文讲解/主线讲义链接），
+顶部是「课程总览（中文讲解版）」入口 → `assets/teaching/mth303/index.html`；随后是八章导览（每章一句 + 历史钩子 + 中文讲解/主线讲义链接），
 最后是按章分组的专题讲义。总览页里每章只推一篇主线，其余标专题/参考；**第 1、2 章只带过（+简史），不做详细讲义**（用户决定，2026-12-21）。
 
 ### 9.2 课程源文件的位置
@@ -230,4 +231,6 @@ git -c credential.helper= push "https://x-access-token:<PAT>@github.com/hemu0626
 | 2026-11-09 | 确认本机装有 Quarto 1.4.555（RStudio 自带）与 R 4.4.2，已把 `.qmd` 渲染流程（含路径、权限要求）写入 §9.3 与 skill §1b；实测可渲染成功 |
 | 2026-12-21 | **MTH303 中文整合**：新建课程总览页 `assets/teaching/mth303/index.html`（学习地图 + 7 章中文讲解/历史脉络/主线讲义 + 去重对照表）；`_teachings/mth303.md` 改写为中文「七章导览 + 按章专题」；第 1、2 章压缩为「带过 + 简史」 |
 | 2026-12-21 | 新建第 3 章中文讲义 `mth303-ch3-zh/ch3-zh.html`（8 节；原 `mth303-ch3-notes` 保留为「完整推导（英文）」入口）；新建第 7 章贝叶斯讲义 `mth303-ch7-bayes/bayes.html`（17 节/43 小节/765 公式/8 表，源 `ch08_bayesian\v3_第7章教案_26页`） |
+| 2026-12-21 | 学生向清理（`78a3cb3`）：总览页删「去重」「还待补」两节与「带过」「教师版」「课件」等措辞；贝叶斯页删教案封面、「这份教案怎么用」「帧号地图」、帧号与 `verify_ch7.py` 等文件名，板书框→小结；第 4、5 章去「（帧 X–Y）」标注 |
+| 2026-12-21 | 新增第 8 章中文讲义 `mth303-ch8-regularization/ch8-regularization.html`（6 节 + 4 图：Ridge、Lasso、优化、CV/GCV、贝叶斯视角，源 `ch08_bayesian\v2_岭回归Lasso与交叉验证_35页`）；总览页/课程页加入第 8 章（八章导览） |
 

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 8 章 · 岭回归、Lasso 与交叉验证（中文讲义）· MTH303</title>
+<style>
+/* page-style.css — shared look for course-notes HTML pages on hemu0626.github.io
+ * Used by .skills/course-notes-to-web/scripts/build-page.js (inlined into every page).
+ * Palette: navy #194478 · green #166040 · red #962020 · grey #484848
+ */
+:root { --ink:#1a1a1a; --rule:#d8d8d8; --blue:#194478; --green:#166040; --red:#962020; --gray:#484848; }
+
+html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+
+body {
+  margin:0; padding:0; background:#fafafa; color:var(--ink);
+  font-family:"Latin Modern Roman", Georgia, "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "Microsoft YaHei", serif;
+  font-size:16.5px; line-height:1.8;
+}
+
+/* ---------- layout: sticky TOC + white page card ---------- */
+.layout { display:flex; align-items:flex-start; gap:32px; max-width:1320px; margin:0 auto; padding:24px 20px 60px; }
+.toc { flex:0 0 260px; width:260px; position:sticky; top:24px; max-height:calc(100vh - 48px); overflow-y:auto;
+       font-family:system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; font-size:13px; line-height:1.5;
+       border-right:1px solid var(--rule); padding-right:14px; }
+.toc .toc-title { font-weight:600; color:var(--blue); margin-bottom:10px; }
+.toc ul { list-style:none; margin:0; padding:0; }
+.toc li { margin:2px 0; }
+.toc a { color:#34506b; text-decoration:none; display:block; padding:2px 6px; border-radius:4px; }
+.toc a:hover { background:#eef3f8; color:var(--blue); }
+.toc .toc-h1 a { font-weight:600; color:#1c3a57; margin-top:9px; }
+.toc .toc-h2 a { padding-left:16px; font-size:12.5px; color:#4a6278; }
+
+.page { flex:1 1 auto; min-width:0; max-width:900px; background:#fff; padding:36px 44px 64px;
+        box-shadow:0 1px 4px rgba(0,0,0,.08); border-radius:2px; }
+
+.back { display:inline-block; margin:0 0 14px; font-size:13.5px; text-decoration:none;
+        border:1px solid var(--blue); border-radius:999px; padding:3px 12px; color:var(--blue);
+        font-family:system-ui, sans-serif; }
+.back:hover { background:var(--blue); color:#fff; }
+
+/* ---------- headings ---------- */
+h1 { font-size:1.45em; color:var(--blue); border-bottom:1px solid var(--rule); padding-bottom:.25em;
+     margin:1.7em 0 .5em; line-height:1.45; scroll-margin-top:16px; }
+h1.title { font-size:1.6em; border-bottom:none; margin:.2em 0 .1em; }
+.doc-sub { color:#556; font-size:.95em; margin:0 0 .4em; }
+h2 { font-size:1.12em; color:#1c4d80; margin:1.3em 0 .4em; scroll-margin-top:16px; line-height:1.45; }
+h3 { font-size:1.04em; color:#2a5f96; margin:1.15em 0 .35em; scroll-margin-top:16px; }
+
+/* ---------- text ---------- */
+p { margin:.55em 0; }
+ul, ol { margin:.5em 0 .8em; padding-left:1.6em; }
+li { margin:.25em 0; }
+a { color:var(--blue); }
+code { font-family:Consolas,"Cascadia Mono",monospace; font-size:.88em; background:#f2f2f2; border-radius:4px; padding:.08em .35em; }
+pre { background:#f7f7f7; border:1px solid #e3e3e3; border-radius:6px; padding:10px 12px; overflow-x:auto; font-size:.85em; line-height:1.55; }
+blockquote { border:1px solid var(--green); border-left:5px solid var(--green); background:#fff;
+             border-radius:7px; margin:1.1em 0; padding:.55em 1em; color:#173a29; }
+hr { border:none; border-top:1px solid var(--rule); margin:2em 0; }
+
+/* ---------- tables (wide ones scroll instead of wrapping) ---------- */
+table { border-collapse:collapse; margin:1em auto; font-size:.92em; max-width:100%; }
+th, td { padding:.32em .7em; border-bottom:1px solid var(--rule); vertical-align:top; }
+thead th { border-top:1.6px solid #999; border-bottom:1px solid #999; text-align:left; background:#fbfcfd; }
+.table-wrap { overflow-x:auto; margin:1em 0; }
+.table-wrap table { font-size:.88em; }
+.table-wrap th, .table-wrap td { white-space:nowrap; }
+
+/* ---------- math ---------- */
+math { font-size:1.04em; }
+.formula, math[display="block"], span.math.display { display:block; text-align:center; margin:.8em 0; overflow-x:auto; }
+.uni-math { font-style:italic; }
+
+/* ---------- panels: white background, coloured left border, coloured title ---------- */
+.stepbox, .keybox, .warnbox, .boardbox, .panel {
+  border:1px solid #dfe4ea; border-left-width:5px; border-radius:7px;
+  margin:1em 0; padding:10px 14px 12px; background:#fff; overflow:hidden;
+}
+.stepbox, .panel { border-left-color:var(--blue); }
+.keybox { border-left-color:var(--green); }
+.warnbox { border-left-color:var(--red); }
+.boardbox { border-left-color:var(--gray); }
+.box-title { font-weight:600; font-size:.96em; margin:0 0 7px; padding-bottom:5px; border-bottom:1px solid #ececec; }
+.stepbox .box-title, .panel .box-title { color:var(--blue); }
+.keybox .box-title { color:var(--green); }
+.warnbox .box-title { color:var(--red); }
+.boardbox .box-title { color:var(--gray); }
+.box-body > :first-child { margin-top:0; }
+.box-body > :last-child { margin-bottom:0; }
+
+/* ---------- misc ---------- */
+.xref { color:#5a7189; font-size:.92em; }
+figure { margin:1.2em 0; text-align:center; }
+figcaption { font-size:.88em; color:#666; margin-top:.4em; }
+.ai-note { margin-top:2.6em; padding-top:.9em; border-top:1px solid var(--rule); font-size:.85em; color:#666; font-style:italic; }
+
+@media (max-width:1100px) {
+  .toc { display:none; }
+  .layout { display:block; padding:16px 12px 40px; }
+  .page { max-width:none; }
+}
+@media (max-width:640px) {
+  .page { padding:20px 16px 40px; }
+  body { font-size:15.5px; }
+}
+
+
+  .hist { border:1px solid #e7d5a8; border-left:5px solid #a67c1e; border-radius:7px;
+          background:#fffaf0; padding:10px 14px 12px; margin:1.1em 0; }
+  .hist .box-title { font-weight:600; font-size:.95em; color:#8a6414; margin:0 0 6px;
+                     padding-bottom:5px; border-bottom:1px solid #efe3c4; }
+  .hist p { margin:.45em 0; font-size:.96em; }
+  .links { list-style:none; padding-left:0; margin:.6em 0 1em; }
+  .links li { margin:.75em 0; }
+  .links .tag { display:inline-block; font-size:.74em; line-height:1.4; padding:.05em .5em;
+                border-radius:4px; background:#eef3f8; color:#2a5f96; margin-right:.4em;
+                font-family:system-ui, sans-serif; }
+  .links .tag.main { background:#194478; color:#fff; }
+  .links .note { color:#5a6b7b; font-size:.88em; }
+  .doc-sub { color:#556; font-size:.95em; margin:0 0 .4em; }
+  figure { margin:1.4em 0; text-align:center; }
+  figure img { max-width:100%; height:auto; }
+  figcaption { font-size:.87em; color:#666; margin-top:.45em; line-height:1.6; }
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc">
+<a class="back" href="/teachings/mth303/">&#8592; MTH303</a>
+<div class="toc-title">目录 Contents</div>
+<ul id="toc-list"></ul>
+</nav>
+<div class="page">
+<h1 class="title">第 8 章 · 岭回归、Lasso 与交叉验证</h1>
+<p class="doc-sub">MTH303 线性统计模型 · 中文讲义 · 正则化、稀疏性与 λ 的选择</p>
+
+<div class="panel">
+<div class="box-title">这一章在做什么</div>
+<p>第 7 章用先验把参数「拉」了一下；这一章把这件事写成算法：在残差平方和上加一个惩罚 λ·pen(β)，得到<b>岭回归</b>（L2 惩罚）与 <b>Lasso</b>（L1 惩罚）。它们用一点偏差换大幅下降的方差，并回答两个问题：共线性时怎么稳住估计？变量很多时怎么选出少数几个？</p>
+</div>
+
+<h2 id="why">1 为什么要正则化</h2>
+<ul>
+<li>第 3 章的 OLS：β̂<sub>OLS</sub> = (XᵀX)⁻¹Xᵀy，要求 XᵀX 可逆且条件数好。</li>
+<li><b>共线性</b>：XᵀX 近奇异，于是 Var(β̂<sub>OLS</sub>) = σ²(XᵀX)⁻¹ 巨大——系数极不稳定，符号会随样本翻转。</li>
+<li><b>变量很多</b>：OLS 能把训练数据拟合得近乎完美，却预测很差（过拟合）。</li>
+<li><b>偏差–方差</b>：E[(Y* − x*ᵀβ̂)²] = σ² + bias² + variance。用一点点偏差换大幅下降的方差，通常是划算的交易。</li>
+</ul>
+<p><b>正则化估计</b>：给定调节参数 λ ≥ 0，</p>
+<p style="text-align:center;">β̂(λ) = argmin<sub>β</sub> ‖y − Xβ‖² + λ·pen(β)</p>
+<p>λ = 0 时就是 OLS；λ → ∞ 时 β̂ → 0（截距除外）。λ 掌管<strong>偏差–方差</strong>的权衡：收缩越强，偏差越大、方差越小。</p>
+<p><b>两种惩罚</b>：L2 惩罚 Σβⱼ² 是 <b>ridge</b>（有闭式解，不做筛选）；L1 惩罚 Σ|βⱼ| 是 <b>lasso</b>（无闭式解，会把某些系数压到恰好 0，自动选变量）。<b>Elastic net</b> 把两者合起来：pen(β) = αΣ|βⱼ| + (1−α)Σβⱼ²，α ∈ [0,1]。</p>
+<p><b>贝叶斯读法</b>（第 7 章）：惩罚 = −log 先验。ridge 对应高斯先验（第 2 节）；lasso 对应 Laplace 先验。</p>
+
+<h2 id="ridge">2 岭回归 Ridge</h2>
+<p><b>目标与闭式解</b>（Hoerl &amp; Kennard, 1970）：</p>
+<p style="text-align:center;">Q(β) = ‖y − Xβ‖² + λ Σ<sub>j=1</sub><sup>p</sup> βⱼ²</p>
+<p>对 β 求导并令其为零：−2Xᵀ(y − Xβ) + 2λβ = 0 ⟹ (XᵀX + λI)β = Xᵀy。于是</p>
+<p style="text-align:center;"><b>β̂<sub>R</sub>(λ) = (XᵀX + λI)⁻¹ Xᵀy</b></p>
+<p>λ &gt; 0 时 XᵀX + λI 正定，<em>永远</em>可逆——第 3 章的共线性问题消失。截距不惩罚（先把数据中心化）。</p>
+<p><b>谱视角</b>：把信息矩阵对角化 XᵀX = UΛUᵀ（Λ = diag(λ₁,…,λ<sub>p</sub>)），则</p>
+<p style="text-align:center;">β̂<sub>R</sub>(λ) = U diag(λⱼ/(λⱼ + λ)) Uᵀ β̂<sub>OLS</sub></p>
+<p>每个 OLS 成分都乘上一个<b>收缩因子</b> λⱼ/(λⱼ + λ) ∈ (0,1)。λⱼ 大的方向（数据定得很准）几乎不缩；λⱼ 小的方向（共线、OLS 很野）缩得最多。没有分量会被压到恰好为 0（除非 λ = ∞）：<b>ridge 是收缩，不是筛选</b>。</p>
+<div class="panel">
+<div class="box-title">数值例子（第 7 章同一个设计）</div>
+<p>XᵀX = [[2, 3], [3, 5]]，Xᵀy = (8, 13)ᵀ。</p>
+<ul>
+<li>λ = 0：β̂<sub>OLS</sub> = (1, 2)</li>
+<li>λ = 1：β̂<sub>R</sub> = (1, 5/3)</li>
+<li>λ = 10：β̂<sub>R</sub> ≈ (0.47, 0.77)</li>
+</ul>
+<p>两个坐标随 λ 增大平滑地向 0 移动：惩罚把估计拉向 0，数据把它拉向 OLS。</p>
+</div>
+<p><b>岭回归是高斯先验的 MAP</b>：若 y | β ~ N(Xβ, σ²I)，先验 β ~ N(0, τ²I)，则</p>
+<p style="text-align:center;">log π(β | y) ∝ −‖y − Xβ‖²/(2σ²) − ‖β‖²/(2τ²)</p>
+<p>最大化它 = 最小化 ‖y − Xβ‖² + λ‖β‖²，其中 <b>λ = σ²/τ²</b>。后验仍是高斯：β | y ~ N(β̂<sub>R</sub>, σ²(XᵀX + λI)⁻¹)——后验均值 = 众数 = ridge 估计。λ 小 ↔ 先验弥散 ↔ OLS；λ 大 ↔ 强先验 ↔ β ≈ 0。</p>
+
+<h2 id="lasso">3 Lasso</h2>
+<p><b>目标</b>（Tibshirani, 1996）：</p>
+<p style="text-align:center;">Q(β) = ‖y − Xβ‖² + λ Σ<sub>j=1</sub><sup>p</sup> |βⱼ|</p>
+<p>仍是凸问题，但惩罚在 βⱼ = 0 处有尖角——没有闭式解。等价的约束形式：min ‖y − Xβ‖²，s.t. Σ|βⱼ| ≤ t。关键性质：λ 足够大时有些 β̂ⱼ <strong>恰好为 0</strong>——变量被选了出来。</p>
+<figure><img src="figures/constraint_geometry.png" alt="lasso L1 diamond vs ridge L2 circle" style="max-width:100%;">
+<figcaption>图 1：RSS 等值线与约束域。左：L1 菱形被撞在一个角上（β₂ = 0）；右：L2 圆被撞在一般位置（没有恰好为 0）。角点解是 L1 球独有的。</figcaption></figure>
+<p><b>软阈值</b>（正交设计 XᵀX = I）：lasso 有显式解</p>
+<p style="text-align:center;">β̂ⱼ = S(zⱼ, λ/2)，&nbsp;&nbsp; zⱼ = xⱼᵀy，&nbsp;&nbsp; S(z, γ) = sign(z)·(|z| − γ)<sub>+</sub></p>
+<p>（系数 1/2 来自用的是完整 RSS 而不是 ½RSS。）对比 ridge：β̂ⱼ = zⱼ/(1 + λ) 是纯粹的<em>乘性</em>收缩，从不为 0；lasso 则做<em>减法</em>——小坐标直接压成 0。</p>
+<figure><img src="figures/soft_threshold.png" alt="soft thresholding" style="max-width:100%;">
+<figcaption>图 2：软阈值 S(z, γ)：|z| ≤ γ 的都被压到 0。虚线是 OLS，实线是 lasso 估计。</figcaption></figure>
+<p><b>坐标下降</b>：循环地对 j = 1,…,p 更新</p>
+<p style="text-align:center;">βⱼ ← S(xⱼᵀ(y − Xβ + xⱼβⱼ), λ/2) / ‖xⱼ‖²</p>
+<p>凸性保证每次都能走到（全局）最小；每一步只是一次软阈值。整条路径可以用 warm start（λ 递减网格）或 LARS 算出来（路径关于 λ 分段线性）。结论：lasso 在实践中和 OLS 一样容易拟合。</p>
+<div class="table-wrap"><table>
+<thead><tr><th></th><th>ridge</th><th>lasso</th></tr></thead>
+<tbody>
+<tr><td>惩罚</td><td>Σβⱼ²</td><td>Σ|βⱼ|</td></tr>
+<tr><td>先验</td><td>高斯 N(0, τ²)</td><td>Laplace(0, b)</td></tr>
+<tr><td>解</td><td>闭式</td><td>迭代</td></tr>
+<tr><td>系数</td><td>全被收缩，没有 0</td><td>收缩，有些恰为 0</td></tr>
+<tr><td>适合</td><td>很多小效应</td><td>少数相关预测变量</td></tr>
+</tbody></table></div>
+<p>Elastic net（Zou &amp; Hastie, 2005）把二者结合：高斯部分负责稳定，Laplace 部分负责筛选。</p>
+<figure><img src="figures/paths.png" alt="coefficient paths" style="max-width:100%;">
+<figcaption>图 3：系数路径（横轴 log₁₀(λ/λ<sub>max</sub>)）。左 ridge：平滑收缩；右 lasso：系数在阈值处掉到恰好 0。读路径是理解惩罚在做什么的最快诊断。</figcaption></figure>
+
+<h2 id="optim">4 优化一览</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>问题</th><th>典型求解器</th><th>一次拟合的代价</th></tr></thead>
+<tbody>
+<tr><td>ridge</td><td>闭式解 / Cholesky</td><td>O(np²)</td></tr>
+<tr><td>lasso</td><td>坐标下降</td><td>实践中很快</td></tr>
+<tr><td>两者、大 p</td><td>近端梯度、LARS 路径</td><td>整个 λ 网格的路径</td></tr>
+</tbody></table></div>
+<p><b>一步梯度，再一次阈值</b>（近端梯度 / ISTA，对 lasso）：</p>
+<p style="text-align:center;">βⱼ<sup>(k+1)</sup> = S(βⱼ<sup>(k)</sup> + 2η xⱼᵀ(y − Xβ<sup>(k)</sup>), ηλ)，&nbsp; j = 1,…,p</p>
+<p>步长 η &lt; 1/(2‖XᵀX‖₂)。直觉：先走一步 OLS 的梯度，再把小的分量阈掉——两个操作交替直到收敛。凸问题保证收敛；细节与收敛速率超出本课程。</p>
+
+<h2 id="cv">5 交叉验证与贝叶斯视角：λ 怎么选</h2>
+<p><b>预测视角</b>：我们希望新数据上的预测好，即 E[(Y* − x*ᵀβ̂)²] 小。K 折交叉验证：把 n 个观测分成 K 折，用 K−1 折拟合、留出的一折打分，再对各折平均。常用 K = 5 或 10；K = n 就是留一交叉验证（LOOCV）。CV 误差是 λ 的函数，其最小值估计最佳的收缩量。曲线是 U 形：λ 太小 → 过拟合；λ 太大 → 欠拟合。</p>
+<p><b>LOOCV 捷径与 GCV</b>：对线性平滑器 ŷ = Hy，留一 CV 有闭式</p>
+<p style="text-align:center;">LOOCV = (1/n) Σᵢ (eᵢ / (1 − hᵢᵢ))²，&nbsp;&nbsp; eᵢ = yᵢ − ŷᵢ</p>
+<p>对 ridge：H<sub>λ</sub> = X(XᵀX + λI)⁻¹Xᵀ，tr(H<sub>λ</sub>) = Σⱼ λⱼ/(λⱼ + λ) =: df(λ) ∈ [0, p] 是<em>有效自由度</em>。把 hᵢᵢ 换成它们的平均，就得到<em>广义交叉验证</em>：</p>
+<p style="text-align:center;">GCV(λ) = RSS(λ) / [ n (1 − df(λ)/n)² ]</p>
+<p>它<strong>不需要重新拟合</strong>：每个 λ 只算一次拟合。</p>
+<figure><img src="figures/cv_gcv.png" alt="CV and GCV curves" style="max-width:100%;">
+<figcaption>图 4：左：训练误差一直降，CV 是 U 形；右：CV 与 GCV 选出的 λ 几乎相同。</figcaption></figure>
+<p>实践中报告 CV 曲线与选中的 λ；曲线平坦时，标准误规则会偏向更大的 λ（更多正则化）。</p>
+<p><b>信息准则与 CV</b>：AIC = −2ℓ(θ̂) + 2k，BIC = −2ℓ(θ̂) + k log n——同样是「拟合 + 复杂度惩罚」的形状。对正态线性模型，Mallows 的 Cp 与 AIC 渐近等价于 LOOCV；BIC 罚得更重，并接近贝叶斯边缘似然的 −2 log（Laplace 近似）。</p>
+<p><b>贝叶斯视角：λ 就是先验尺度</b>。选 λ 就是选先验——对 ridge，λ = σ²/τ²。经验贝叶斯：选让<em>边缘似然</em>最大的先验尺度</p>
+<p style="text-align:center;">λ̂ = argmax<sub>λ</sub> p(y | λ)，&nbsp; p(y | λ) = ∫ p(y | β) π<sub>λ</sub>(β) dβ</p>
+<p>对 ridge（高斯先验）这个积分有初等闭式：y ~ N(0, σ²I + τ²XXᵀ)。lasso 没有闭式，只能数值近似，但想法一样。证据在残差拟合与复杂度项（log det）之间取平衡——与 GCV 的权衡相同。</p>
+<p><b>CV 与贝叶斯：同一把尺</b>。留一预测与边缘似然由一个恒等式相连：p(yᵢ | y₋ᵢ) = p(y)/p(y₋ᵢ)。因此 LOOCV 的对数得分 Σᵢ log p(yᵢ | y₋ᵢ) 是由边缘似然拼出来的。CV 问「模型样本外预测如何」，贝叶斯证据问「先验平均来看多能解释数据」。对 ridge，CV、GCV 与经验贝叶斯给出的 λ 很接近；n 小或先验很强时差别最大。</p>
+
+<h2 id="recipe">6 实用流程与小结</h2>
+<ol>
+<li>标准化预测变量，中心化响应；截距不惩罚。</li>
+<li>Ridge：用闭式解；λ 用 GCV 或 K 折 CV 选。</li>
+<li>Lasso：坐标下降走整条路径；λ 用 K 折 CV 选（pathwise CV）。</li>
+<li>报告 CV 曲线、选中的 λ 与系数路径——路径讲的是模型的故事。</li>
+<li>贝叶斯读法：ridge 写出高斯先验与对应的 λ；lasso 是同样的思路。</li>
+</ol>
+<p><strong>读完这一章应该能回答</strong>：为什么要惩罚估计？两种惩罚各做什么？写出 ridge 的目标与闭式解、解释谱视角的收缩因子；为什么 L1 给出恰好为 0 而 L2 不会；ridge 的先验与 λ = σ²/τ² 的联系；λ 怎么选，GCV 与 LOOCV 的关系；CV、GCV 与边缘似然在什么意义上是同一件事。</p>
+
+<div class="hist">
+<div class="box-title">历史脉络</div>
+<p><b>正则化</b>：Tikhonov (1943) 在反问题里引入「正则化」；<b>Hoerl &amp; Kennard (1970)</b> 提出岭回归（Ridge regression，名字来自「山脊」）。</p>
+<p><b>Lasso</b>：Tibshirani (1996) 的《Regression shrinkage and selection via the lasso》（JRSS-B）；它的软阈值解与 Donoho &amp; Johnstone (1994) 的小波阈值同源。Efron 等 (2004) 的 LARS 给出整条路径；Zou &amp; Hastie (2005) 的 elastic net 兼顾稳定与筛选；Friedman 等 (2010) 的 glmnet 用坐标下降把它跑快了。</p>
+<p><b>贝叶斯联系</b>：ridge = 高斯先验下的 MAP，lasso = Laplace 先验下的 MAP；λ 的「经验贝叶斯」选择 = 最大化边缘似然。</p>
+</div>
+
+<h2 id="more">7 延伸阅读</h2>
+<ul class="links">
+<li><span class="tag">第 7 章</span> <a href="../mth303-ch7-bayes/bayes.html">贝叶斯统计（中文讲义）</a><br><span class="note">先验、后验、贝叶斯线性回归——这一章的正则化视角就从那里来。</span></li>
+<li><span class="tag">第 3 章</span> <a href="../mth303-ch3-zh/ch3-zh.html">多元线性回归（中文讲义）</a><br><span class="note">共线性与 VIF；OLS 的正规方程。</span></li>
+<li><span class="tag">专题</span> <a href="../mth303-cross-validation/MTH303_Cross_Validation.html">交叉验证：从定义到用例</a><br><span class="note">K 折、留一、时间序列切分与完整 R 实现。</span></li>
+</ul>
+
+<div class="ai-note"><p>This chapter page was written by DeepSeek 4.1 Flash from the MTH303 Chapter 8 slide deck (Ridge, Lasso and Cross-Validation).</p>
+<p>本页由 DeepSeek 4.1 Flash 依据 MTH303 第 8 章课件（岭回归、Lasso 与交叉验证）编写；图 1–4 取自该课件。</p></div>
+
+</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var page = document.querySelector('.page');
+  var list = document.getElementById('toc-list');
+  if (!page || !list) return;
+  page.querySelectorAll('h1,h2').forEach(function (h) {
+    if (h.classList.contains('title')) return;
+    var t = (h.childNodes[0] ? h.childNodes[0].textContent : h.textContent).trim();
+    if (!t) return;
+    if (!h.id) h.id = 'sec-' + Math.abs(t.split('').reduce(function (a, c) { return (a * 31 + c.charCodeAt(0)) | 0; }, 7));
+    var li = document.createElement('li');
+    li.className = 'toc-' + h.tagName.toLowerCase();
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = t;
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+});
+</script>
+</body>
+</html>
