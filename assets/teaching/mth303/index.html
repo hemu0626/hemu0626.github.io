@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MTH303 线性统计模型 · 课程总览（中文讲解版）</title>
+<style>
+/* page-style.css — shared look for course-notes HTML pages on hemu0626.github.io
+ * Used by .skills/course-notes-to-web/scripts/build-page.js (inlined into every page).
+ * Palette: navy #194478 · green #166040 · red #962020 · grey #484848
+ */
+:root { --ink:#1a1a1a; --rule:#d8d8d8; --blue:#194478; --green:#166040; --red:#962020; --gray:#484848; }
+
+html { -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+
+body {
+  margin:0; padding:0; background:#fafafa; color:var(--ink);
+  font-family:"Latin Modern Roman", Georgia, "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "Microsoft YaHei", serif;
+  font-size:16.5px; line-height:1.8;
+}
+
+/* ---------- layout: sticky TOC + white page card ---------- */
+.layout { display:flex; align-items:flex-start; gap:32px; max-width:1320px; margin:0 auto; padding:24px 20px 60px; }
+.toc { flex:0 0 260px; width:260px; position:sticky; top:24px; max-height:calc(100vh - 48px); overflow-y:auto;
+       font-family:system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; font-size:13px; line-height:1.5;
+       border-right:1px solid var(--rule); padding-right:14px; }
+.toc .toc-title { font-weight:600; color:var(--blue); margin-bottom:10px; }
+.toc ul { list-style:none; margin:0; padding:0; }
+.toc li { margin:2px 0; }
+.toc a { color:#34506b; text-decoration:none; display:block; padding:2px 6px; border-radius:4px; }
+.toc a:hover { background:#eef3f8; color:var(--blue); }
+.toc .toc-h1 a { font-weight:600; color:#1c3a57; margin-top:9px; }
+.toc .toc-h2 a { padding-left:16px; font-size:12.5px; color:#4a6278; }
+
+.page { flex:1 1 auto; min-width:0; max-width:900px; background:#fff; padding:36px 44px 64px;
+        box-shadow:0 1px 4px rgba(0,0,0,.08); border-radius:2px; }
+
+.back { display:inline-block; margin:0 0 14px; font-size:13.5px; text-decoration:none;
+        border:1px solid var(--blue); border-radius:999px; padding:3px 12px; color:var(--blue);
+        font-family:system-ui, sans-serif; }
+.back:hover { background:var(--blue); color:#fff; }
+
+/* ---------- headings ---------- */
+h1 { font-size:1.45em; color:var(--blue); border-bottom:1px solid var(--rule); padding-bottom:.25em;
+     margin:1.7em 0 .5em; line-height:1.45; scroll-margin-top:16px; }
+h1.title { font-size:1.6em; border-bottom:none; margin:.2em 0 .1em; }
+.doc-sub { color:#556; font-size:.95em; margin:0 0 .4em; }
+h2 { font-size:1.12em; color:#1c4d80; margin:1.3em 0 .4em; scroll-margin-top:16px; line-height:1.45; }
+h3 { font-size:1.04em; color:#2a5f96; margin:1.15em 0 .35em; scroll-margin-top:16px; }
+
+/* ---------- text ---------- */
+p { margin:.55em 0; }
+ul, ol { margin:.5em 0 .8em; padding-left:1.6em; }
+li { margin:.25em 0; }
+a { color:var(--blue); }
+code { font-family:Consolas,"Cascadia Mono",monospace; font-size:.88em; background:#f2f2f2; border-radius:4px; padding:.08em .35em; }
+pre { background:#f7f7f7; border:1px solid #e3e3e3; border-radius:6px; padding:10px 12px; overflow-x:auto; font-size:.85em; line-height:1.55; }
+blockquote { border:1px solid var(--green); border-left:5px solid var(--green); background:#fff;
+             border-radius:7px; margin:1.1em 0; padding:.55em 1em; color:#173a29; }
+hr { border:none; border-top:1px solid var(--rule); margin:2em 0; }
+
+/* ---------- tables (wide ones scroll instead of wrapping) ---------- */
+table { border-collapse:collapse; margin:1em auto; font-size:.92em; max-width:100%; }
+th, td { padding:.32em .7em; border-bottom:1px solid var(--rule); vertical-align:top; }
+thead th { border-top:1.6px solid #999; border-bottom:1px solid #999; text-align:left; background:#fbfcfd; }
+.table-wrap { overflow-x:auto; margin:1em 0; }
+.table-wrap table { font-size:.88em; }
+.table-wrap th, .table-wrap td { white-space:nowrap; }
+
+/* ---------- math ---------- */
+math { font-size:1.04em; }
+.formula, math[display="block"], span.math.display { display:block; text-align:center; margin:.8em 0; overflow-x:auto; }
+.uni-math { font-style:italic; }
+
+/* ---------- panels: white background, coloured left border, coloured title ---------- */
+.stepbox, .keybox, .warnbox, .boardbox, .panel {
+  border:1px solid #dfe4ea; border-left-width:5px; border-radius:7px;
+  margin:1em 0; padding:10px 14px 12px; background:#fff; overflow:hidden;
+}
+.stepbox, .panel { border-left-color:var(--blue); }
+.keybox { border-left-color:var(--green); }
+.warnbox { border-left-color:var(--red); }
+.boardbox { border-left-color:var(--gray); }
+.box-title { font-weight:600; font-size:.96em; margin:0 0 7px; padding-bottom:5px; border-bottom:1px solid #ececec; }
+.stepbox .box-title, .panel .box-title { color:var(--blue); }
+.keybox .box-title { color:var(--green); }
+.warnbox .box-title { color:var(--red); }
+.boardbox .box-title { color:var(--gray); }
+.box-body > :first-child { margin-top:0; }
+.box-body > :last-child { margin-bottom:0; }
+
+/* ---------- misc ---------- */
+.xref { color:#5a7189; font-size:.92em; }
+figure { margin:1.2em 0; text-align:center; }
+figcaption { font-size:.88em; color:#666; margin-top:.4em; }
+.ai-note { margin-top:2.6em; padding-top:.9em; border-top:1px solid var(--rule); font-size:.85em; color:#666; font-style:italic; }
+
+@media (max-width:1100px) {
+  .toc { display:none; }
+  .layout { display:block; padding:16px 12px 40px; }
+  .page { max-width:none; }
+}
+@media (max-width:640px) {
+  .page { padding:20px 16px 40px; }
+  body { font-size:15.5px; }
+}
+
+
+  /* ---- MTH303 hub extras ---- */
+  .hist { border:1px solid #e7d5a8; border-left:5px solid #a67c1e; border-radius:7px;
+          background:#fffaf0; padding:10px 14px 12px; margin:1.1em 0; }
+  .hist .box-title { font-weight:600; font-size:.95em; color:#8a6414; margin:0 0 6px;
+                     padding-bottom:5px; border-bottom:1px solid #efe3c4; }
+  .hist p { margin:.45em 0; font-size:.96em; }
+  .links { list-style:none; padding-left:0; margin:.6em 0 1em; }
+  .links li { margin:.75em 0; }
+  .links .tag { display:inline-block; font-size:.74em; line-height:1.4; padding:.05em .5em;
+                border-radius:4px; background:#eef3f8; color:#2a5f96; margin-right:.4em;
+                font-family:system-ui, sans-serif; }
+  .links .tag.main { background:#194478; color:#fff; }
+  .links .note { color:#5a6b7b; font-size:.88em; }
+  .nolink { color:#667; font-size:.94em; }
+  .doc-sub { color:#556; font-size:.95em; margin:0 0 .4em; }
+  .toc .toc-h2 a { padding-left:0; font-size:12.8px; }
+  .toc .toc-h2 a { font-weight:500; color:#1c3a57; }
+
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc">
+<a class="back" href="/teachings/mth303/">&#8592; MTH303</a>
+<div class="toc-title">目录 Contents</div>
+<ul id="toc-list"></ul>
+</nav>
+<div class="page">
+<h1 class="title">MTH303 线性统计模型 · 课程总览</h1>
+<p class="doc-sub">中文讲解版 · 2026–27 学年第一学期 · 从最小二乘到广义线性模型与贝叶斯</p>
+
+<div class="panel">
+<div class="box-title">这份总览怎么用</div>
+<p>这一页把一整学期的 MTH303 按七章重新串了一遍。每章三块：<b>中文讲解</b>（这一章到底在解决什么问题、公式在说什么）→ <b>历史脉络</b>（这件事是谁在什么问题上逼出来的）→ <b>该读的讲义</b>（只推一篇主线，其余标为专题/参考）。</p>
+<p>赶时间就看每章的「中文讲解」；想推公式点「主线讲义」；想追来龙去脉看一眼「历史脉络」。</p>
+</div>
+
+<div class="panel">
+<div class="box-title">一条主线，三个问题</div>
+<p>整门课只做一件事：<b>用数据估一条「平均」关系，并说清这条估计有多确定</b>。所有章节都在回答三个问题——</p>
+<ol>
+<li><b>怎么估？</b> 最小二乘（第 2–3 章）→ 极大似然 / IRLS（第 5 章）；</li>
+<li><b>估得准不准？</b> 标准误、t / F 检验、Wald / 似然比 / 得分检验（第 3、6 章）；</li>
+<li><b>假设成立吗？</b> 残差、杠杆、Cook 距离、拟合优度（第 3、6 章）；换个框架，还有先验与后验（第 7 章）。</li>
+</ol>
+</div>
+
+<h2 id="map">学习地图</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>章</th><th>主题</th><th>这一章要回答的问题</th><th>网站讲义</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a href="#ch1">预备知识</a></td><td>线性代数、多元微积分、概率统计——以后要用的工具</td><td>—（课堂笔记）</td></tr>
+<tr><td>2</td><td><a href="#ch2">一元线性回归</a></td><td>一条直线如何描述 y 与 x 的关系？</td><td>—（课堂笔记）</td></tr>
+<tr><td>3</td><td><a href="#ch3">多元线性回归</a></td><td>多个自变量时如何估计、检验、诊断、选模型？</td><td><a href="../mth303-ch3-zh/ch3-zh.html">章 3 中文讲义</a> + 2 专题</td></tr>
+<tr><td>4</td><td><a href="#ch4">广义线性模型引论</a></td><td>指数族 + 连接函数：模型三要素</td><td><a href="../mth303-glm-notes/ch4-glm-notes.html">章 4 讲义</a> + 2 篇</td></tr>
+<tr><td>5</td><td><a href="#ch5">GLM 的极大似然估计</a></td><td>得分方程、信息、三种算法、偏差</td><td><a href="../mth303-ch5-glm-mle/mle.html">章 5 讲义</a> + 2 专题</td></tr>
+<tr><td>6</td><td><a href="#ch6">GLM 的推断与诊断</a></td><td>Wald / LR / score、残差、拟合优度</td><td><a href="../mth303-ch6-inference/inference.html">章 6 讲义</a></td></tr>
+<tr><td>7</td><td><a href="#ch7">贝叶斯统计</a></td><td>先验 × 似然 → 后验；共轭与可信区间</td><td><a href="../mth303-ch7-bayes/bayes.html">章 7 中文讲义</a></td></tr>
+<tr><td>综合</td><td><a href="#synthesis">GLM in R 完整讲义</a></td><td>第 4–6 章的两小时速览 + 教师版</td><td><a href="../mth303-glm-complete/glm-complete.html">完整讲义</a></td></tr>
+</tbody></table></div>
+
+<h2 id="ch1">第 1 章 · 预备知识（带过）</h2>
+<p>默认学生已学过：<b>线性代数</b>（投影、二次型、正定）、<b>多元微积分</b>（梯度、Hessian、Taylor）、<b>概率统计</b>（期望、协方差、χ² / t / F 分布、点估计与检验）。整门课反复用的只有三个操作：二次型的期望 E[yᵀAy]、矩阵求导、二次型的分布——用到时再回看即可。</p>
+<div class="hist">
+<div class="box-title">历史脉络</div>
+<p>最小二乘由 <b>Legendre (1805)</b> 先发表，<b>Gauss (1809)</b> 用「误差服从正态分布」导出它；<b>Pearson (1900)</b> 给了 χ² 检验，<b>Gosset (1908，署名「Student」)</b> 给了 t 分布，<b>Fisher (1922)</b> 定义了似然与信息量。</p>
+</div>
+
+<h2 id="ch2">第 2 章 · 一元线性回归（带过）</h2>
+<p>全课的「模型标本」：yᵢ = β₀ + β₁xᵢ + εᵢ；最小二乘得 b₁ = Sxy/Sxx、b₀ = ȳ − b₁x̄；TSS = ESS + RSS，R² = 1 − RSS/TSS；t 检验、置信区间、预测区间都在这里第一次出现。第 3 章把它们全部写成矩阵形式。</p>
+<div class="hist">
+<div class="box-title">历史脉络</div>
+<p>「回归」一词来自 <b>Galton (1886)</b> 的「向均值回归」；<b>Pearson (1896)</b> 给出相关系数 r；<b>Fisher (1925)</b> 把小样本 t 检验与方差分析表写成标准形式。</p>
+</div>
+
+<h2 id="ch3">第 3 章 · 多元线性回归</h2>
+<p>从一条直线走到一个平面（或超平面）。这一章是全课的计算母版：后面 GLM 的估计、检验、诊断，都是在这里的矩阵公式上换一个「方差函数」。</p>
+<h3>这一章在讲什么</h3>
+<ul>
+<li><b>矩阵形式</b>：y = Xβ + ε，X 是 n × (p+1)（第一列全 1），β 是 p+1 维；X 满列秩是 XᵀX 可逆的前提。</li>
+<li><b>最小二乘</b>：正规方程 XᵀXβ̂ = Xᵀy，解 <b>β̂ = (XᵀX)⁻¹Xᵀy</b>；拟合值 ŷ = Hy，H = X(XᵀX)⁻¹Xᵀ 是帽子矩阵（对称、幂等、迹 = p+1），残差 e = (I − H)y。</li>
+<li><b>方差与推断</b>：E[β̂] = β，Cov(β̂) = σ²(XᵀX)⁻¹，σ̂² = RSS/(n−p−1)；ANOVA 表把 TSS 分成 RegSS + RSS，自由度 n−1 = p + (n−p−1)；整模型 F = (RegSS/p)/(RSS/(n−p−1))；单个系数看 t，联合看 F（t² = F）。</li>
+<li><b>诊断</b>：杠杆 hᵢᵢ、标准化残差与学生化残差、Cook 距离、共线性与 VIF。</li>
+<li><b>选模型</b>：adjusted R²、AIC、BIC、Cp 与交叉验证——都在「拟合得更好」与「参数更多」之间讨价还价。</li>
+<li><b>手算例题</b>：用燃料数据（n = 8, p = 2）把上面每个数从头算一遍，再与 R 的 lm() 逐项对照。</li>
+</ul>
+<div class="hist">
+<div class="box-title">历史脉络</div>
+<p><b>正交投影与 ANOVA</b>：Gauss–Markov 的框架到了 <b>Fisher</b> 手里（1920 年代）变成方差分析：把总变异按来源拆成几块平方和，再用 F 比较——「ANOVA 表」这套记法由 Fisher (1925) 定型。</p>
+<p><b>调整 R²</b>：Ezekiel (1930)《Methods of Correlation Analysis》提出对 R² 的自由度修正（Wherry 1931 给出等价形式）。</p>
+<p><b>选模型准则的谱系</b>：Mallows (1973) 的 Cp → Akaike (1973/1974) 的 AIC → Schwarz (1978) 的 BIC → 交叉验证（Stone 1974）。它们各自在估计不同的目标：总体 R²、样本外预测损失、后验模型概率。</p>
+<p><b>诊断</b>：Cook (1977) 的 Cook 距离；Pregibon (1981) 把诊断推广到 logistic 回归，成为第 6 章的前身。</p>
+</div>
+<h3>深入讲义</h3>
+<ul class="links">
+<li><span class="tag main">主线</span> <a href="../mth303-ch3-zh/ch3-zh.html">第 3 章 · 多元线性回归（中文讲义）</a><br><span class="note">全中文：模型 → 最小二乘 → ANOVA 表 → 推断 → 诊断 → 手算例题 → R。</span></li>
+<li><span class="tag">完整推导</span> <a href="../mth303-ch3-notes/ch3-notes.html">Chapter 3：多元线性回归——完整推导（英文 + 中文导读）</a><br><span class="note">逐节代数推导、帽子矩阵全解、手算例题每一步、R 对照、习题。</span></li>
+<li><span class="tag">专题</span> <a href="../mth303-model-selection/criteria.html">调整 R²、AIC 与 BIC 的来龙去脉</a><br><span class="note">三个准则在估计什么、惩罚项为什么长这样、|t| 门槛对照表。</span></li>
+<li><span class="tag">专题</span> <a href="../mth303-cross-validation/MTH303_Cross_Validation.html">交叉验证：从定义到用例</a><br><span class="note">K 折、留一、时间序列切分与完整 R 实现。</span></li>
+</ul>
+
+<h2 id="ch4">第 4 章 · 广义线性模型引论</h2>
+<p>前两章里误差是正态、方差是常数、均值就是 η = xᵀβ。现实里的响应常常是 0/1、计数或正数——这一章搭一个更大的框架，把正态回归收为一个特例。</p>
+<h3>这一章在讲什么</h3>
+<ul>
+<li><b>三要素</b>：① 随机成分：y | x 服从指数分布族 f(y; θ, φ) = exp{(yθ − b(θ))/a(φ) + c(y, φ)}；② 系统成分：线性预测子 η = xᵀβ；③ 连接函数：g(μ) = η，其中 μ = E[y | x] = b′(θ)。</li>
+<li><b>指数族给出的两个事实</b>：E[y] = b′(θ)，Var(y) = a(φ)b″(θ) = φV(μ)/w。方差函数 V(μ) 定了「均值与方差的关系」：正态 V = 1，泊松 V = μ，伯努利 V = μ(1−μ)，伽马 V = μ²。</li>
+<li><b>典则链接</b>：取 η = θ，即 g = (b′)⁻¹，叫典则（canonical）。伯努利 → logit；泊松 → log；正态 → identity；伽马 → 倒数 −1/μ。probit 不是典则链接。</li>
+<li><b>为何典则方便</b>：θ 与 η 对齐后，得分方程化简为「观测 − 均值」的简单形式（第 5 章）。</li>
+<li><b>易错点</b>：二项计数的均值是 mπ 而不是 π；伽马在不同参数化下的典则链接写法不同；「非典则」也可能在某个点上数值相等，但函数并不相同。</li>
+</ul>
+<div class="hist">
+<div class="box-title">历史脉络</div>
+<p><b>GLM 的出生</b>：Nelder &amp; Wedderburn (1972) 在 JRSS-A 发表《Generalized Linear Models》，把当时各自为政的 log-linear model、probit analysis、logistic 回归统一成一个框架：一个指数族 + 一个连接函数。</p>
+<p><b>指数族的数学</b>：Fisher (1934)、Darmois (1935)、Koopman (1936) 的结果，所以又叫 Fisher–Koopman–Darmois 族。</p>
+<p><b>两条支流</b>：Bliss (1934) 的 probit（把正态 cdf 的逆当链接）；Berkson (1944) 的 logit（生物鉴定里的 logistic 曲线）。1970 年代之后，McCullagh &amp; Nelder (1989) 的《Generalized Linear Models》成为标准教材。</p>
+</div>
+<h3>深入讲义</h3>
+<ul class="links">
+<li><span class="tag main">主线</span> <a href="../mth303-glm-notes/ch4-glm-notes.html">Chapter 4：广义线性模型——逐步推导</a><br><span class="note">指数族、连接函数、得分方程，逐节推导。</span></li>
+<li><span class="tag">专题</span> <a href="../mth303-link-chain/links.html">典则链接与非典则链接</a><br><span class="note">β → η → μ → θ 的链式关系，θ 与 η 为什么在典则时相等。</span></li>
+<li><span class="tag">参考</span> <a href="../mth303-family-reference/families.html">GLM 分布族一览</a><br><span class="note">每个分布一页：指数族形式、链接、权重、MLE、偏差。</span></li>
+</ul>
+
+<h2 id="ch5">第 5 章 · GLM 的极大似然估计</h2>
+<p>第 4 章把模型搭好；这一章回答「β 怎么估」。答案不是一个闭式公式，而是一个方程——得分方程——以及解它的三种算法。</p>
+<h3>这一章在讲什么</h3>
+<ul>
+<li><b>对数似然与得分</b>：ℓ(β) = Σᵢ[(yᵢθᵢ − b(θᵢ))/a(φ) + c(yᵢ, φ)]；解 U(β) = ∂ℓ/∂β = 0，即得分方程。</li>
+<li><b>Fisher 信息</b>：I(β) = XᵀWX，W = diag[(dμ/dη)²/(a(φ)V(μ))]。得分均值 0、方差等于信息——第 6 章渐近理论的地基。</li>
+<li><b>三种算法</b>：Newton–Raphson 用观测信息 −∂²ℓ/∂β² 作步长矩阵；Fisher scoring 用它的期望 I；IRLS 把 Fisher scoring 写成加权最小二乘 β⁽ᵗ⁺¹⁾ = (XᵀWX)⁻¹XᵀWz，z = η + (y − μ)g′(μ)。</li>
+<li><b>偏差（deviance）</b>：D = 2[ℓ(θ̃; y) − ℓ(θ̂; y)]，θ̃ 是饱和模型的参数。对伯努利，D 是熟悉的 −2[y log μ̂ + (1−y) log(1−μ̂)] 形式；它也是 KL 散度的两倍。</li>
+<li><b>过度离散</b>：φ̂ = D/(n−p) 或 Pearson χ²/(n−p)。</li>
+<li><b>手算</b>：从 β⁽⁰⁾ = 0 出发迭代到收敛——第一步三种算法给出同一个更新，到 probit 时 Newton 与 Fisher 才分道扬镳。</li>
+</ul>
+<div class="hist">
+<div class="box-title">历史脉络</div>
+<p><b>似然与信息</b>：Fisher (1922) 定义极大似然与信息量；<b>Fisher (1925)</b> 提出 scoring 法（用期望信息代替 Hessian）。</p>
+<p><b>IRLS</b>：是最老的最小二乘思想在 GLM 里的复活——Green (1984) 的综述把 IRLS 的来龙去脉讲全，之后它成为 GLM 计算的默认方式（R 的 glm() 用的就是它）。</p>
+<p><b>偏差</b>：Nelder &amp; Wedderburn (1972) 给偏差命名，并把它当作「残差平方和的推广」；Wedderburn (1974) 的 quasi-likelihood 更进一步：只要知道方差函数 V(μ) 就能写出估计方程。</p>
+<p><b>KL 与似然比</b>：Kullback &amp; Leibler (1951) 的散度；Neyman &amp; Pearson (1933) 的似然比检验。</p>
+</div>
+<h3>深入讲义</h3>
+<ul class="links">
+<li><span class="tag main">主线</span> <a href="../mth303-ch5-glm-mle/mle.html">Chapter 5：GLM 的极大似然估计</a><br><span class="note">模型与记号 → MLE 推导 → 三种优化算法 → 偏差 → 总结，附数值核对。</span></li>
+<li><span class="tag">专题</span> <a href="../mth303-deviance-scratch/scratch.html">从零开始：偏差与三种算法手算</a><br><span class="note">一个数据集从 β = 0 迭代到收敛，三种方法逐轮对照。</span></li>
+<li><span class="tag">专题</span> <a href="../mth303-deviance-kl/deviance-kl.html">偏差、KL 散度、似然比与 Neyman–Pearson</a><br><span class="note">偏差到底在量什么：从 KL 散度出发的完整推导。</span></li>
+</ul>
+
+<h2 id="ch6">第 6 章 · GLM 的推断、拟合优度与诊断</h2>
+<p>估计出来之后：这个系数显著吗？整个模型够好吗？哪些观测在「捣乱」？——这一章把第 3 章的 t / F / 残差诊断翻译到 GLM 的世界。</p>
+<h3>这一章在讲什么</h3>
+<ul>
+<li><b>渐近正态</b>：β̂ ≈ N(β, I(β)⁻¹)，其中 I = XᵀWX；标准误从 (XᵀŴX)⁻¹ 的对角线开根号来。</li>
+<li><b>三类检验</b>：Wald（用 β̂ 与它的 se）；似然比 LR（比较两个模型的 ℓ）；得分检验 Rao（只看 H₀ 处的 U 与 I）。大样本下三者等价，小样本下不等。</li>
+<li><b>联合与部分检验</b>：Cβ = d 的 Wald 统计量 (Cβ̂ − d)ᵀ[C(XᵀŴX)⁻¹Cᵀ]⁻¹(Cβ̂ − d) ~ χ²<sub>r</sub>。</li>
+<li><b>偏差与 χ²</b>：残差偏差一般不服从 χ²<sub>n−k</sub>（离散指数 φ = 1 且每格计数足够大时才近似）；过度离散时要用 F 或准似然。</li>
+<li><b>残差</b>：Pearson 残差 (yᵢ − μ̂ᵢ)/√(V(μ̂ᵢ)/wᵢ)、偏差残差、标准化与学生化残差、杠杆、Cook 距离。</li>
+<li><b>拟合优度</b>：deviance、Pearson χ²、Hosmer–Lemeshow、ROC / AUC。</li>
+<li><b>模型选择</b>：AIC = −2ℓ + 2k、BIC = −2ℓ + k log n、pseudo-R²。</li>
+</ul>
+<div class="hist">
+<div class="box-title">历史脉络</div>
+<p><b>三大检验</b>：Wilks (1938) 的似然比定理、Wald (1943) 的统计量、Rao (1948) 的得分检验——今天 GLM 输出里 z、χ² 的来源。更早的 Pearson (1900) χ² 拟合优度检验是「残差平方和」这一路的老祖宗。</p>
+<p><b>诊断</b>：Cook (1977) 的距离；Pregibon (1981) 系统地把残差诊断搬到 logistic 回归。Hosmer &amp; Lemeshow (1980) 给 logistic 一个专门的拟合优度检验。ROC / AUC 来自二战雷达信号检测，1980 年代进入医学诊断统计。</p>
+</div>
+<h3>深入讲义</h3>
+<ul class="links">
+<li><span class="tag main">主线</span> <a href="../mth303-ch6-inference/inference.html">Chapter 6：GLM 的推断、拟合优度与诊断</a><br><span class="note">44 节：Wald / LR / score、偏差与 χ²、残差、过度离散、AIC / BIC、3 张诊断图。</span></li>
+</ul>
+
+<h2 id="ch7">第 7 章 · 贝叶斯统计</h2>
+<p>前六章都在问「哪个参数让数据最可能」（极大似然）。这一章换一个问题：看过数据以后，参数的<b>完整分布</b>是什么？——答案由贝叶斯公式给出。</p>
+<h3>这一章在讲什么</h3>
+<ul>
+<li><b>贝叶斯公式</b>：后验 ∝ 先验 × 似然，即 p(θ | y) ∝ p(y | θ)p(θ)；分母 p(y) 只是归一化常数。</li>
+<li><b>共轭先验</b>：Beta–Binomial、Normal–Normal、Gamma–Poisson——先验与后验同族，可以手算。</li>
+<li><b>点估计</b>：后验均值、后验中位数、最大后验（MAP）；<b>区间</b>：可信区间（credible interval）——「给定数据，θ 落在此区间的概率是 95%」，与置信区间的解释不同。</li>
+<li><b>预测</b>：后验预测分布 p(y<sub>new</sub> | y) = ∫ p(y<sub>new</sub> | θ)p(θ | y)dθ。</li>
+<li><b>与 GLM 的联系</b>：岭回归 ↔ 高斯先验；lasso ↔ Laplace 先验；大样本时后验 ≈ N(β̂, I⁻¹)。</li>
+</ul>
+<div class="hist">
+<div class="box-title">历史脉络</div>
+<p><b>Bayes (1763)</b> 的遗作由 Price 发表；<b>Laplace (1774)</b> 独立提出并系统化「逆概率」。整个 19 世纪「逆概率」与「频率派」并存，到 Jeffreys (1939) 把先验问题推向深水区。</p>
+<p><b>现代贝叶斯</b>：de Finetti (1937) 的主观概率；Lindley &amp; Smith (1972) 的层次模型；Efron &amp; Morris (1973) 的经验贝叶斯与收缩估计；Metropolis 等 (1953)、Hastings (1970)、Gelfand &amp; Smith (1990) 的 Gibbs 抽样让计算可行。</p>
+<p><b>与正则化的联系</b>：Hoerl &amp; Kennard (1970) 的岭回归 = 高斯先验下的 MAP；Tibshirani (1996) 的 lasso = Laplace 先验。</p>
+</div>
+<h3>深入讲义</h3>
+<ul class="links">
+<li><span class="tag main">主线</span> <a href="../mth303-ch7-bayes/bayes.html">第 7 章 · 贝叶斯统计（中文讲义）</a><br><span class="note">从频率派到贝叶斯：Bayes 定理、三个共轭先验（Beta–二项、正态–正态、Gamma–泊松）、可信区间、贝叶斯线性回归。</span></li>
+</ul>
+
+<h2 id="synthesis">综合 · GLM in R：两小时核心路线与完整教师版</h2>
+<p>这一篇横跨第 4–6 章：用一套 R 代码把 logistic、probit、Poisson、过度离散、率模型（offset）串起来，并给出两小时的授课取舍路线。适合期末复习时当「一条龙」回顾。</p>
+<ul class="links">
+<li><a href="../mth303-glm-complete/glm-complete.html">GLM in R: complete teaching notes (two-hour core route)</a><br><span class="note">跨第 4–6 章 · 选读 · 完整教师版讲义（Quarto 双语，以中文为准）</span></li>
+</ul>
+
+<h2 id="dedupe">去重：原来的 11 条现在归到哪一章</h2>
+<p>此前网页把 11 份讲义平铺成一列，主题重叠不少（偏差讲了三遍、链接讲了两次、模型选择两篇）。整合后<b>每章只推一篇主线</b>，其余标为专题或参考；同一个主题只出现在一个地方。</p>
+<div class="table-wrap"><table>
+<thead><tr><th>原条目</th><th>现在归到</th><th>角色</th></tr></thead>
+<tbody>
+<tr><td>Chapter 3: Multiple Linear Regression</td><td><a href="#ch3">第 3 章</a></td><td>主线</td></tr>
+<tr><td>Model Selection Criteria</td><td><a href="#ch3">第 3 章</a></td><td>专题</td></tr>
+<tr><td>Cross-Validation</td><td><a href="#ch3">第 3 章</a></td><td>专题</td></tr>
+<tr><td>Chapter 4: GLM proofs</td><td><a href="#ch4">第 4 章</a></td><td>主线</td></tr>
+<tr><td>Canonical link and non-canonical link</td><td><a href="#ch4">第 4 章</a></td><td>专题</td></tr>
+<tr><td>GLM Family Reference</td><td><a href="#ch4">第 4 章</a></td><td>参考</td></tr>
+<tr><td>Chapter 5: GLM MLE</td><td><a href="#ch5">第 5 章</a></td><td>主线</td></tr>
+<tr><td>From Scratch: Deviance and Three Algorithms</td><td><a href="#ch5">第 5 章</a></td><td>专题</td></tr>
+<tr><td>Deviance, KL divergence, likelihood ratio and Neyman–Pearson</td><td><a href="#ch5">第 5 章</a></td><td>专题</td></tr>
+<tr><td>Chapter 6: GLM inference, goodness of fit and diagnostics</td><td><a href="#ch6">第 6 章</a></td><td>主线</td></tr>
+<tr><td>GLM in R: complete teaching notes</td><td><a href="#synthesis">综合</a></td><td>选读（跨章）</td></tr>
+</tbody></table></div>
+
+<h2 id="next">还待补的</h2>
+<ul>
+<li>第 7 章的配套：习题课 10 解答、岭回归 / Lasso 与交叉验证专题（35 页）尚未做成网页。</li>
+<li>模型选择准则与交叉验证两份讲义仍为双语（中文导读 + 英文正文）；第 3 章已有中文讲义，原完整推导（英文）保留作参考。</li>
+</ul>
+
+<div class="ai-note"><p>This page was assembled by DeepSeek 4.1 Flash from the 2026–27 MTH303 course materials and the existing notes pages.</p>
+<p>本页由 DeepSeek 4.1 Flash 依据 2026–27 学年 MTH303 课件与既有网页讲义整合编写；中文讲解与历史脉络为导读，公式与数字以各章讲义为准。</p></div>
+
+</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var page = document.querySelector('.page');
+  var list = document.getElementById('toc-list');
+  if (!page || !list) return;
+  page.querySelectorAll('h1,h2').forEach(function (h) {
+    if (h.classList.contains('title')) return;
+    var t = (h.childNodes[0] ? h.childNodes[0].textContent : h.textContent).trim();
+    if (!t) return;
+    if (!h.id) h.id = 'sec-' + Math.abs(t.split('').reduce(function (a, c) { return (a * 31 + c.charCodeAt(0)) | 0; }, 7));
+    var li = document.createElement('li');
+    li.className = 'toc-' + h.tagName.toLowerCase();
+    var a = document.createElement('a');
+    a.href = '#' + h.id;
+    a.textContent = t;
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+});
+</script>
+</body>
+</html>
