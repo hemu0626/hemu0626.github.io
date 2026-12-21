@@ -139,8 +139,8 @@ figcaption { font-size:.88em; color:#666; margin-top:.4em; }
 
 <div class="panel">
 <div class="box-title">这份总览怎么用</div>
-<p>这一页把一整学期的 MTH303 按七章重新串了一遍。每章三块：<b>中文讲解</b>（这一章到底在解决什么问题、公式在说什么）→ <b>历史脉络</b>（这件事是谁在什么问题上逼出来的）→ <b>该读的讲义</b>（只推一篇主线，其余标为专题/参考）。</p>
-<p>赶时间就看每章的「中文讲解」；想推公式点「主线讲义」；想追来龙去脉看一眼「历史脉络」。</p>
+<p>这一页把整学期的 MTH303 按七章串起来。每章三块：<b>中文讲解</b> → <b>历史脉络</b> → <b>深入讲义</b>。</p>
+<p>看讲解了解大意，看历史知道来龙去脉，想推公式就点开讲义。</p>
 </div>
 
 <div class="panel">
@@ -167,14 +167,14 @@ figcaption { font-size:.88em; color:#666; margin-top:.4em; }
 <tr><td>综合</td><td><a href="#synthesis">GLM in R 完整讲义</a></td><td>第 4–6 章的两小时速览 + 教师版</td><td><a href="../mth303-glm-complete/glm-complete.html">完整讲义</a></td></tr>
 </tbody></table></div>
 
-<h2 id="ch1">第 1 章 · 预备知识（带过）</h2>
-<p>默认学生已学过：<b>线性代数</b>（投影、二次型、正定）、<b>多元微积分</b>（梯度、Hessian、Taylor）、<b>概率统计</b>（期望、协方差、χ² / t / F 分布、点估计与检验）。整门课反复用的只有三个操作：二次型的期望 E[yᵀAy]、矩阵求导、二次型的分布——用到时再回看即可。</p>
+<h2 id="ch1">第 1 章 · 预备知识</h2>
+<p>这一章复习已学过的三样工具：<b>线性代数</b>（投影、二次型、正定）、<b>多元微积分</b>（梯度、Hessian、Taylor）、<b>概率统计</b>（期望、协方差、χ² / t / F 分布、点估计与检验）。整门课反复用的只有三个操作：二次型的期望 E[yᵀAy]、矩阵求导、二次型的分布——用到时再回看即可。</p>
 <div class="hist">
 <div class="box-title">历史脉络</div>
 <p>最小二乘由 <b>Legendre (1805)</b> 先发表，<b>Gauss (1809)</b> 用「误差服从正态分布」导出它；<b>Pearson (1900)</b> 给了 χ² 检验，<b>Gosset (1908，署名「Student」)</b> 给了 t 分布，<b>Fisher (1922)</b> 定义了似然与信息量。</p>
 </div>
 
-<h2 id="ch2">第 2 章 · 一元线性回归（带过）</h2>
+<h2 id="ch2">第 2 章 · 一元线性回归</h2>
 <p>全课的「模型标本」：yᵢ = β₀ + β₁xᵢ + εᵢ；最小二乘得 b₁ = Sxy/Sxx、b₀ = ȳ − b₁x̄；TSS = ESS + RSS，R² = 1 − RSS/TSS；t 检验、置信区间、预测区间都在这里第一次出现。第 3 章把它们全部写成矩阵形式。</p>
 <div class="hist">
 <div class="box-title">历史脉络</div>
@@ -298,38 +298,14 @@ figcaption { font-size:.88em; color:#666; margin-top:.4em; }
 <li><span class="tag main">主线</span> <a href="../mth303-ch7-bayes/bayes.html">第 7 章 · 贝叶斯统计（中文讲义）</a><br><span class="note">从频率派到贝叶斯：Bayes 定理、三个共轭先验（Beta–二项、正态–正态、Gamma–泊松）、可信区间、贝叶斯线性回归。</span></li>
 </ul>
 
-<h2 id="synthesis">综合 · GLM in R：两小时核心路线与完整教师版</h2>
+<h2 id="synthesis">综合 · GLM in R：完整讲义（两小时核心路线）</h2>
 <p>这一篇横跨第 4–6 章：用一套 R 代码把 logistic、probit、Poisson、过度离散、率模型（offset）串起来，并给出两小时的授课取舍路线。适合期末复习时当「一条龙」回顾。</p>
 <ul class="links">
-<li><a href="../mth303-glm-complete/glm-complete.html">GLM in R: complete teaching notes (two-hour core route)</a><br><span class="note">跨第 4–6 章 · 选读 · 完整教师版讲义（Quarto 双语，以中文为准）</span></li>
+<li><a href="../mth303-glm-complete/glm-complete.html">GLM in R: complete teaching notes (two-hour core route)</a><br><span class="note">跨第 4–6 章 · 完整版讲义（中英双语对照）</span></li>
 </ul>
 
-<h2 id="dedupe">去重：原来的 11 条现在归到哪一章</h2>
-<p>此前网页把 11 份讲义平铺成一列，主题重叠不少（偏差讲了三遍、链接讲了两次、模型选择两篇）。整合后<b>每章只推一篇主线</b>，其余标为专题或参考；同一个主题只出现在一个地方。</p>
-<div class="table-wrap"><table>
-<thead><tr><th>原条目</th><th>现在归到</th><th>角色</th></tr></thead>
-<tbody>
-<tr><td>Chapter 3: Multiple Linear Regression</td><td><a href="#ch3">第 3 章</a></td><td>主线</td></tr>
-<tr><td>Model Selection Criteria</td><td><a href="#ch3">第 3 章</a></td><td>专题</td></tr>
-<tr><td>Cross-Validation</td><td><a href="#ch3">第 3 章</a></td><td>专题</td></tr>
-<tr><td>Chapter 4: GLM proofs</td><td><a href="#ch4">第 4 章</a></td><td>主线</td></tr>
-<tr><td>Canonical link and non-canonical link</td><td><a href="#ch4">第 4 章</a></td><td>专题</td></tr>
-<tr><td>GLM Family Reference</td><td><a href="#ch4">第 4 章</a></td><td>参考</td></tr>
-<tr><td>Chapter 5: GLM MLE</td><td><a href="#ch5">第 5 章</a></td><td>主线</td></tr>
-<tr><td>From Scratch: Deviance and Three Algorithms</td><td><a href="#ch5">第 5 章</a></td><td>专题</td></tr>
-<tr><td>Deviance, KL divergence, likelihood ratio and Neyman–Pearson</td><td><a href="#ch5">第 5 章</a></td><td>专题</td></tr>
-<tr><td>Chapter 6: GLM inference, goodness of fit and diagnostics</td><td><a href="#ch6">第 6 章</a></td><td>主线</td></tr>
-<tr><td>GLM in R: complete teaching notes</td><td><a href="#synthesis">综合</a></td><td>选读（跨章）</td></tr>
-</tbody></table></div>
-
-<h2 id="next">还待补的</h2>
-<ul>
-<li>第 7 章的配套：习题课 10 解答、岭回归 / Lasso 与交叉验证专题（35 页）尚未做成网页。</li>
-<li>模型选择准则与交叉验证两份讲义仍为双语（中文导读 + 英文正文）；第 3 章已有中文讲义，原完整推导（英文）保留作参考。</li>
-</ul>
-
-<div class="ai-note"><p>This page was assembled by DeepSeek 4.1 Flash from the 2026–27 MTH303 course materials and the existing notes pages.</p>
-<p>本页由 DeepSeek 4.1 Flash 依据 2026–27 学年 MTH303 课件与既有网页讲义整合编写；中文讲解与历史脉络为导读，公式与数字以各章讲义为准。</p></div>
+<div class="ai-note"><p>This page was written by DeepSeek 4.1 Flash for the 2026–27 MTH303 course.</p>
+<p>本页由 DeepSeek 4.1 Flash 依据 MTH303 课程讲义编写；中文讲解与历史脉络为导读，公式与数字以各章讲义为准。</p></div>
 
 </div>
 </div>
